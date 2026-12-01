@@ -10,7 +10,6 @@
     <link rel="icon" type="image/png" href="images/website-logo.png">
     <script src="enhancements.js" defer></script>
     <script src="setup-explorer.js" defer></script>
-    <script src="page-scenes.js" type="module"></script>
     <meta name="theme-color" content="#080d18">
     <meta name="description" content="Workstation specifications, custom keyboards, mice, audiophile headphones, Proxmox home lab, and desk hardware.">
     <link rel="canonical" href="https://bepsiii.github.io/setup.html">
@@ -121,130 +120,146 @@
             <div class="setup-inventory">
                 <section id="workstation" class="inventory-section" aria-labelledby="workstation-title">
                     <h2 id="workstation-title">Main Workstation</h2>
-                    <div class="workstation-layout">
-                        <div class="gear-panel component-board">
-                            <div class="panel-heading"><h3>Core components</h3><span class="panel-meta">PC</span></div>
-                            <dl class="core-specs">
-                                <div><dt>Processor</dt><dd>i7 12700KF</dd><dd class="spec-note">240W Power Limit</dd></div>
-                                <div><dt>Graphics</dt><dd>RX 6800 OC</dd><dd class="spec-note">16GB GDDR6</dd></div>
-                                <div><dt>Memory</dt><dd>32GB 3600MHz</dd><dd class="spec-note">DDR4 Dual Ch</dd></div>
-                                <div><dt>Cooling</dt><dd>A620SE</dd><dd class="spec-note">Dual tower air cooler</dd></div>
-                            </dl>
-                            <dl class="spec-rows component-manifest">
-                                <div><dt>Motherboard</dt><dd>ASRock B660M Pro RS</dd></div>
-                                <div><dt>Power Supply</dt><dd>Corsair RM750x</dd></div>
-                                <div><dt>Primary Storage</dt><dd>1TB WD SN570</dd></div>
-                                <div><dt>Secondary &amp; Archive</dt><dd>1TB SSD + 4TB HDD</dd></div>
-                            </dl>
+                    <div class="section-hierarchy-body">
+                        <div class="workstation-layout component-board">
+                            <article class="gear-panel tier-primary">
+                                <div class="panel-heading"><div><span class="panel-tier">Primary Silicon</span><h3>Core components</h3></div><span class="panel-meta">Desktop PC</span></div>
+                                <dl class="core-specs">
+                                    <div class="spec-tile"><dt>Processor</dt><dd>i7 12700KF</dd><dd class="spec-note">240W Power Limit</dd></div>
+                                    <div class="spec-tile"><dt>Graphics</dt><dd>RX 6800 OC</dd><dd class="spec-note">16GB GDDR6</dd></div>
+                                    <div class="spec-tile"><dt>Memory</dt><dd>32GB 3600MHz</dd><dd class="spec-note">DDR4 Dual Ch</dd></div>
+                                    <div class="spec-tile"><dt>Cooling</dt><dd>A620SE</dd><dd class="spec-note">Dual tower air cooler</dd></div>
+                                </dl>
+                            </article>
+                            <article class="gear-panel tier-secondary">
+                                <div class="panel-heading"><div><span class="panel-tier">Foundation</span><h3>Platform &amp; Storage</h3></div><span class="panel-meta">Manifest</span></div>
+                                <dl class="spec-rows component-manifest">
+                                    <div><dt>Motherboard</dt><dd>ASRock B660M Pro RS</dd></div>
+                                    <div><dt>Power Supply</dt><dd>Corsair RM750x</dd></div>
+                                    <div><dt>Primary Storage</dt><dd>1TB WD SN570</dd></div>
+                                    <div><dt>Secondary &amp; Archive</dt><dd>1TB SSD + 4TB HDD</dd></div>
+                                </dl>
+                            </article>
                         </div>
-                        <figure class="rig-visual">
-                            <div class="rig-scene page-scene" data-scene="rig" aria-hidden="true">
-                                <svg class="rig-fallback" viewBox="0 0 400 330" fill="none" aria-hidden="true">
-                                    <path d="M200 48 335 125 200 202 65 125Z M200 95 335 172 200 249 65 172Z M200 142 335 219 200 296 65 219Z" stroke="currentColor"/>
-                                    <path d="M65 125v94M335 125v94M200 202v94M200 48v94" stroke="currentColor" stroke-dasharray="3 5"/>
-                                    <path d="m200 116 43 25-43 25-43-25Z" stroke="currentColor"/>
-                                </svg>
-                            </div>
-                            <button type="button" class="rig-motion-toggle" data-scene-toggle hidden>Pause motion</button>
-                            <figcaption><span class="eyebrow">Workstation schematic</span><p>An abstract view of the display, inputs and PC components.</p></figcaption>
-                        </figure>
                     </div>
                 </section>
 
                 <section id="peripherals" class="inventory-section" aria-labelledby="peripherals-title">
                     <h2 id="peripherals-title">Peripherals &amp; Input</h2>
-                    <div class="gear-columns">
-                        <article class="gear-panel">
-                            <div class="panel-heading"><h3>Mice &amp; Surfaces</h3><span class="panel-meta">Input Stack</span></div>
-                            <h4 class="gear-group-label">Mice rotation</h4>
-                            <ul class="gear-list mouse-inventory">
-                                <li class="gear-entry"><div><strong data-gear-name>Pulsar X2 Crazylight Mini</strong><span class="gear-note">Boardzy Edition</span></div><span class="gear-tag" data-gear-role>Primary</span></li>
-                                <li class="gear-entry"><div><strong data-gear-name>Zowie ZA13-C &amp; ZA13-B</strong><span class="gear-note">High Hump Ergonomics</span></div><span class="gear-tag" data-gear-role>Reserve</span></li>
-                            </ul>
-                            <h4 class="gear-group-label">Surfaces &amp; mousepads</h4>
-                            <dl class="spec-rows">
-                                <div><dt>Mousepad</dt><dd>Tenta-X Sente V2</dd></div>
-                                <div><dt>Control-hybrid</dt><dd>Matrova Vein 490</dd></div>
-                                <div><dt>Speed-control</dt><dd>Puretrak P51</dd></div>
-                            </dl>
-                        </article>
-                        <article class="gear-panel">
-                            <div class="panel-heading"><h3>Keyboards</h3><span class="panel-meta">Input</span></div>
-                            <article class="keyboard-build">
-                                <div class="keyboard-heading"><h4 data-keyboard-name>ENVKB 65m</h4><span class="gear-tag">Grail</span></div>
-                                <dl class="spec-rows"><div><dt>Switches</dt><dd>Kang White V2</dd></div><div><dt>Keycaps</dt><dd>Alfei WOB Doubleshot</dd></div></dl>
+                    <div class="section-hierarchy-body">
+                        <div class="gear-columns peripherals-layout">
+                            <article class="gear-panel tier-primary">
+                                <div class="panel-heading"><div><span class="panel-tier">Primary Input</span><h3>Keyboards</h3></div><span class="panel-meta">3 builds</span></div>
+                                <div class="keyboard-stack">
+                                    <article class="keyboard-build keyboard-featured">
+                                        <div class="keyboard-heading"><h4 data-keyboard-name>ENVKB 65m</h4><span class="gear-tag gear-tag-accent">Grail</span></div>
+                                        <dl class="spec-rows"><div><dt>Switches</dt><dd>Kang White V2</dd></div><div><dt>Keycaps</dt><dd>Alfei WOB Doubleshot</dd></div></dl>
+                                    </article>
+                                    <article class="keyboard-build">
+                                        <div class="keyboard-heading"><h4 data-keyboard-name>Geonworks Frog Mini</h4><span class="gear-tag gear-tag-accent">Daily</span></div>
+                                        <dl class="spec-rows"><div><dt>Board &amp; switches</dt><dd>Legerra // TTC Flip KOM</dd></div><div><dt>Keycaps</dt><dd>KKB OHM</dd></div></dl>
+                                    </article>
+                                    <article class="keyboard-build keyboard-compact">
+                                        <div class="keyboard-heading"><h4 data-keyboard-name>Razer Joro</h4><span class="gear-tag">Keyboard</span></div>
+                                    </article>
+                                </div>
                             </article>
-                            <article class="keyboard-build">
-                                <div class="keyboard-heading"><h4 data-keyboard-name>Geonworks Frog Mini</h4><span class="gear-tag">Daily</span></div>
-                                <dl class="spec-rows"><div><dt>Board &amp; switches</dt><dd>Legerra // TTC Flip KOM</dd></div><div><dt>Keycaps</dt><dd>KKB OHM</dd></div></dl>
+                            <article class="gear-panel tier-secondary">
+                                <div class="panel-heading"><div><span class="panel-tier">Aim &amp; Tracking</span><h3>Mice &amp; Surfaces</h3></div><span class="panel-meta">Input Stack</span></div>
+                                <h4 class="gear-group-label">Mice rotation</h4>
+                                <ul class="gear-list mouse-inventory">
+                                    <li class="gear-entry gear-entry-featured"><div><strong data-gear-name>Pulsar X2 Crazylight Mini</strong><span class="gear-note">Boardzy Edition</span></div><span class="gear-tag gear-tag-accent" data-gear-role>Primary</span></li>
+                                    <li class="gear-entry"><div><strong data-gear-name>Zowie ZA13-C &amp; ZA13-B</strong><span class="gear-note">High Hump Ergonomics</span></div><span class="gear-tag" data-gear-role>Reserve</span></li>
+                                </ul>
+                                <div class="nested-subpanel">
+                                    <h4 class="gear-group-label">Surfaces &amp; mousepads</h4>
+                                    <dl class="spec-rows">
+                                        <div><dt>Mousepad</dt><dd>Tenta-X Sente V2</dd></div>
+                                        <div><dt>Control-hybrid</dt><dd>Matrova Vein 490</dd></div>
+                                        <div><dt>Speed-control</dt><dd>Puretrak P51</dd></div>
+                                    </dl>
+                                </div>
                             </article>
-                            <article class="keyboard-build">
-                                <div class="keyboard-heading"><h4 data-keyboard-name>Razer Joro</h4><span class="gear-tag">Keyboard</span></div>
-                            </article>
-                        </article>
+                        </div>
                     </div>
                 </section>
 
                 <section id="audio" class="inventory-section" aria-labelledby="audio-title">
                     <h2 id="audio-title">Audio &amp; Acoustics</h2>
-                    <div class="audio-directory">
-                        <article class="gear-panel audio-category" id="audio-monitoring">
-                            <div class="panel-heading"><h3 data-audio-title>Monitoring</h3><span class="panel-meta">Studio</span></div>
-                            <ul class="gear-list">
-                                <li class="gear-entry"><strong data-gear-name>Sennheiser HD 580</strong><span class="gear-tag" data-gear-role>Reference</span></li>
-                                <li class="gear-entry"><strong data-gear-name>Kali Audio LP-8 v2</strong><span class="gear-tag" data-gear-role>Monitors</span></li>
-                                <li class="gear-entry"><strong data-gear-name>Tannoy TS2.10</strong><span class="gear-tag" data-gear-role>Active Sub</span></li>
-                            </ul>
-                        </article>
-                        <article class="gear-panel audio-category" id="audio-earphones">
-                            <div class="panel-heading"><h3 data-audio-title>Flathead Earbuds</h3><span class="panel-meta">Earphones</span></div>
-                            <ul class="gear-list">
-                                <li class="gear-entry"><strong data-gear-name>Yincrow X6</strong><span class="gear-tag" data-gear-role>Flatheads</span></li>
-                            </ul>
-                        </article>
-                        <article class="gear-panel audio-category" id="audio-amplification">
-                            <div class="panel-heading"><h3 data-audio-title>Amplification</h3><span class="panel-meta">Processing</span></div>
-                            <ul class="gear-list">
-                                <li class="gear-entry"><strong data-gear-name>FIIO K15</strong><span class="gear-tag" data-gear-role>DAC/Amp</span></li>
-                                <li class="gear-entry"><strong data-gear-name>Schiit Vali 2</strong><span class="gear-tag" data-gear-role>Tube Amp</span></li>
-                                <li class="gear-entry"><strong data-gear-name>Tungsram ECC88</strong><span class="gear-tag" data-gear-role>NOS Tube</span></li>
-                            </ul>
-                        </article>
-                        <article class="gear-panel audio-category" id="audio-portable">
-                            <div class="panel-heading"><h3 data-audio-title>Portable Audio</h3><span class="panel-meta">Mobile</span></div>
-                            <ul class="gear-list">
-                                <li class="gear-entry"><strong data-gear-name>Oppo Find X9 Ultra</strong><span class="gear-tag" data-gear-role>Phone</span></li>
-                                <li class="gear-entry"><strong data-gear-name>Sony WF-1000XM6</strong><span class="gear-tag" data-gear-role>TWS</span></li>
-                                <li class="gear-entry"><strong data-gear-name>Earfun Clip 1</strong><span class="gear-tag" data-gear-role>Sport</span></li>
-                            </ul>
-                        </article>
+                    <div class="section-hierarchy-body">
+                        <div class="audio-directory">
+                            <article class="gear-panel tier-primary audio-category" id="audio-monitoring">
+                                <div class="panel-heading"><div><span class="panel-tier">Desktop Reference</span><h3 data-audio-title>Monitoring</h3></div><span class="panel-meta">Studio</span></div>
+                                <ul class="gear-list">
+                                    <li class="gear-entry gear-entry-featured"><strong data-gear-name>Sennheiser HD 580</strong><span class="gear-tag gear-tag-accent" data-gear-role>Reference</span></li>
+                                    <li class="gear-entry"><strong data-gear-name>Kali Audio LP-8 v2</strong><span class="gear-tag" data-gear-role>Monitors</span></li>
+                                    <li class="gear-entry"><strong data-gear-name>Tannoy TS2.10</strong><span class="gear-tag" data-gear-role>Active Sub</span></li>
+                                </ul>
+                            </article>
+                            <article class="gear-panel tier-primary audio-category" id="audio-amplification">
+                                <div class="panel-heading"><div><span class="panel-tier">Signal Chain</span><h3 data-audio-title>Amplification</h3></div><span class="panel-meta">Processing</span></div>
+                                <ul class="gear-list">
+                                    <li class="gear-entry gear-entry-featured"><strong data-gear-name>FIIO K15</strong><span class="gear-tag gear-tag-accent" data-gear-role>DAC/Amp</span></li>
+                                    <li class="gear-entry"><strong data-gear-name>Schiit Vali 2</strong><span class="gear-tag" data-gear-role>Tube Amp</span></li>
+                                    <li class="gear-entry"><strong data-gear-name>Tungsram ECC88</strong><span class="gear-tag" data-gear-role>NOS Tube</span></li>
+                                </ul>
+                            </article>
+                            <article class="gear-panel tier-secondary audio-category" id="audio-portable">
+                                <div class="panel-heading"><div><span class="panel-tier">On The Go</span><h3 data-audio-title>Portable Audio</h3></div><span class="panel-meta">Mobile</span></div>
+                                <ul class="gear-list">
+                                    <li class="gear-entry"><strong data-gear-name>Oppo Find X9 Ultra</strong><span class="gear-tag" data-gear-role>Phone</span></li>
+                                    <li class="gear-entry"><strong data-gear-name>Sony WF-1000XM6</strong><span class="gear-tag" data-gear-role>TWS</span></li>
+                                    <li class="gear-entry"><strong data-gear-name>Earfun Clip 1</strong><span class="gear-tag" data-gear-role>Sport</span></li>
+                                </ul>
+                            </article>
+                            <article class="gear-panel tier-secondary audio-category" id="audio-earphones">
+                                <div class="panel-heading"><div><span class="panel-tier">Open Fit</span><h3 data-audio-title>Flathead Earbuds</h3></div><span class="panel-meta">Earphones</span></div>
+                                <ul class="gear-list">
+                                    <li class="gear-entry"><strong data-gear-name>Yincrow X6</strong><span class="gear-tag" data-gear-role>Flatheads</span></li>
+                                </ul>
+                            </article>
+                        </div>
                     </div>
                 </section>
 
                 <section id="ecosystem" class="inventory-section" aria-labelledby="ecosystem-title">
                     <h2 id="ecosystem-title">Home Lab &amp; Desk Tools</h2>
-                    <section id="home-lab" class="home-lab" aria-labelledby="home-lab-title">
-                        <div class="lab-heading"><div><span class="eyebrow">Supporting compute</span><h3 id="home-lab-title">One server. One home lab.</h3></div><span class="lab-count">01 home server</span></div>
-                        <div class="gear-columns server-grid">
-                            <article class="gear-panel compute-card server-card">
-                                <div class="server-heading"><span class="gear-group-label">Home server 01</span><span class="server-platform">Proxmox VE</span></div>
-                                <h4>GEEKOM</h4>
-                                <dl class="spec-rows"><div><dt>Processor</dt><dd>AMD Ryzen 5 7540U</dd></div><div><dt>Memory</dt><dd>16GB</dd></div><div><dt>Operating system</dt><dd>Proxmox VE</dd></div></dl>
+                    <div class="section-hierarchy-body">
+                        <div class="ecosystem-compute-grid">
+                            <section id="home-lab" class="home-lab" aria-labelledby="home-lab-title">
+                                <article class="gear-panel tier-primary compute-card server-card">
+                                    <div class="server-heading">
+                                        <div>
+                                            <span class="panel-tier">Supporting Compute · Home Server 01</span>
+                                            <h3 id="home-lab-title" class="sr-only">Home server</h3>
+                                            <h4>GEEKOM</h4>
+                                        </div>
+                                        <span class="server-platform">Proxmox VE</span>
+                                    </div>
+                                    <dl class="spec-rows"><div><dt>Processor</dt><dd>AMD Ryzen 5 7540U</dd></div><div><dt>Memory</dt><dd>16GB</dd></div><div><dt>Operating system</dt><dd>Proxmox VE</dd></div></dl>
+                                </article>
+                            </section>
+                            <article class="gear-panel tier-secondary compute-card laptop-card">
+                                <div class="panel-heading"><div><span class="panel-tier">Portable Compute</span><h3>HP OMEN Transcend 14</h3></div><span class="panel-meta">Laptop</span></div>
+                                <p class="laptop-summary">285H · RTX 5070</p>
+                                <dl class="spec-rows">
+                                    <div><dt>Processor</dt><dd>Intel Core Ultra 9 285H</dd></div>
+                                    <div><dt>Graphics</dt><dd>NVIDIA RTX 5070</dd></div>
+                                </dl>
                             </article>
                         </div>
-                    </section>
-                    <article class="gear-panel compute-card laptop-card"><span class="gear-group-label">Laptop</span><h3>HP OMEN Transcend 14</h3><p>285H · RTX 5070</p></article>
-                    <article class="gear-panel desk-tools">
-                        <div class="panel-heading"><h3>Desk Calibration &amp; Environment Tools</h3><span class="panel-meta">Accessories</span></div>
-                        <ul class="gear-list desk-tool-list">
-                            <li class="gear-entry"><strong data-gear-name>MiniDSP UMIK-1</strong><span class="gear-tag" data-gear-role>Measurement</span></li>
-                            <li class="gear-entry"><strong data-gear-name>Marantz MPM1000U</strong><span class="gear-tag" data-gear-role>Microphone</span></li>
-                            <li class="gear-entry"><strong data-gear-name>Govee H61E5 &amp; H6056</strong><span class="gear-tag" data-gear-role>Lighting</span></li>
-                            <li class="gear-entry"><strong data-gear-name>Stagg Tabletop Monitor Stands</strong><span class="gear-tag" data-gear-role>Stands</span></li>
-                            <li class="gear-entry"><strong data-gear-name>Dual Wali Monitor Arms</strong><span class="gear-tag" data-gear-role>Mounting</span></li>
-                            <li class="gear-entry"><strong data-gear-name>Cablecove &amp; Ugreen Zapix</strong><span class="gear-tag" data-gear-role>Power</span></li>
-                        </ul>
-                    </article>
+                        <article class="gear-panel tier-utility desk-tools">
+                            <div class="panel-heading"><div><span class="panel-tier">Environment &amp; Measurement</span><h3>Desk Calibration &amp; Environment Tools</h3></div><span class="panel-meta">Accessories</span></div>
+                            <ul class="gear-list desk-tool-list">
+                                <li class="gear-entry"><strong data-gear-name>MiniDSP UMIK-1</strong><span class="gear-tag" data-gear-role>Measurement</span></li>
+                                <li class="gear-entry"><strong data-gear-name>Marantz MPM1000U</strong><span class="gear-tag" data-gear-role>Microphone</span></li>
+                                <li class="gear-entry"><strong data-gear-name>Govee H61E5 &amp; H6056</strong><span class="gear-tag" data-gear-role>Lighting</span></li>
+                                <li class="gear-entry"><strong data-gear-name>Stagg Tabletop Monitor Stands</strong><span class="gear-tag" data-gear-role>Stands</span></li>
+                                <li class="gear-entry"><strong data-gear-name>Dual Wali Monitor Arms</strong><span class="gear-tag" data-gear-role>Mounting</span></li>
+                                <li class="gear-entry"><strong data-gear-name>Cablecove &amp; Ugreen Zapix</strong><span class="gear-tag" data-gear-role>Power</span></li>
+                            </ul>
+                        </article>
+                    </div>
                 </section>
             </div>
         </div>

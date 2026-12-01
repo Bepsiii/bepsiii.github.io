@@ -245,7 +245,7 @@ const assert = require('node:assert/strict');
   await motionPage.screenshot({ path: '.qa/home-light.png' });
   assert.deepEqual(motionErrors, []);
   await motionPage.emulateMedia({ reducedMotion: 'no-preference' });
-  for (const [file, mode] of [['resources.html', 'lattice'], ['reviews.html', 'orbits'], ['contact.html', 'waveform'], ['setup.html', 'rig']]) {
+  for (const [file, mode] of [['resources.html', 'lattice'], ['reviews.html', 'orbits'], ['contact.html', 'waveform']]) {
     await motionPage.goto('http://127.0.0.1:8123/' + file);
     const sculpture = motionPage.locator(`[data-scene="${mode}"]`);
     await sculpture.scrollIntoViewIfNeeded();
