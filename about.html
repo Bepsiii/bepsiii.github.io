@@ -3,35 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Based in London. Interested in PC hardware, peripherals, and audio.">
     <meta name="author" content="Bepsi">
-    <meta property="og:title" content="About Me - Bepsi">
-    <meta property="og:description" content="Based in London. Interested in PC hardware, peripherals, and audio.">
-    <meta property="og:type" content="profile">
-    <meta property="og:image" content="https://bepsi.dev/images/website-logo.png?section=About+Bepsi">
     <title>About Me - Bepsi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
-    <link rel="preload" href="header.html" as="fetch" crossorigin>
-    <link rel="preload" href="footer.html" as="fetch" crossorigin>
     <link rel="icon" type="image/png" href="images/website-logo.png">
-    <link rel="stylesheet" href="assets/utilities.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="refresh.css">
-    <link rel="stylesheet" href="site-refinement.css">
-    <link rel="stylesheet" href="pages.css">
-    <link rel="stylesheet" href="scenes.css">
     <script src="pages.js" defer></script>
     <script type="module" src="page-scenes.js"></script>
     <script src="enhancements.js" defer></script>
-    <link rel="canonical" href="https://bepsi.dev/about.html">
     <meta name="theme-color" content="#080d18">
+    <meta name="description" content="Based in London. Focused on PC hardware, custom keyboards, Hi-Fi audio, and 3D printed peripherals.">
+    <link rel="canonical" href="https://bepsiii.github.io/about.html">
+    <meta property="og:site_name" content="Bepsi">
+    <meta property="og:title" content="About Me — Bepsi">
+    <meta property="og:description" content="Based in London. Focused on PC hardware, custom keyboards, Hi-Fi audio, and 3D printed peripherals.">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://bepsiii.github.io/about.html">
+    <meta property="og:image" content="https://bepsiii.github.io/images/optimized/desk-full-1600.webp">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Me — Bepsi">
+    <meta name="twitter:description" content="Based in London. Focused on PC hardware, custom keyboards, Hi-Fi audio, and 3D printed peripherals.">
+    <meta name="twitter:image" content="https://bepsiii.github.io/images/optimized/desk-full-1600.webp">
+    <link rel="stylesheet" href="assets/site.min.css">
+    <script src="main.js" defer></script>
+    <script src="visual-polish.js" defer></script>
 </head>
 <body class="editorial-page about-page selection:bg-blue-500 selection:text-white">
-    <noscript><nav class="noscript-links" aria-label="Main navigation"><a href="/">Home</a><a href="/reviews.html">Reviews</a><a href="/resources1.html">Resources</a><a href="/setup.html">Setup</a><a href="/contact.html">Contact</a></nav></noscript>
-    <div id="header-placeholder"></div>
+    <noscript><nav class="noscript-links" aria-label="Main navigation"><a href="/">Home</a><a href="/reviews.html">Reviews</a><a href="/resources.html">Resources</a><a href="/setup.html">Setup</a><a href="/contact.html">Contact</a></nav></noscript>
+    <div id="header-placeholder" data-prerendered="true">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-7xl transition-all duration-500" id="navbar">
+    <div class="navbar-glass absolute inset-0 rounded-full shadow-2xl transition-all duration-300"></div>
+
+    <div class="container relative mx-auto px-6 py-2.5">
+        <div class="flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group relative z-10" aria-label="Bepsi Home">
+                <img src="images/website-logo.png" alt="Bepsi" width="887" height="245" class="h-9 w-auto relative hover:scale-105 transition-transform duration-300">
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 p-1 rounded-full backdrop-blur-md navbar-pill-nav" aria-label="Main Navigation">
+                <a href="resources.html" class="nav-link-item px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300">Resources</a>
+                <a href="setup.html" class="nav-link-item px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300">Setup</a>
+                <a href="reviews.html" class="nav-link-item px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300">Reviews</a>
+                <a href="about.html" aria-current="page" class="nav-link-item active px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300">About</a>
+            </nav>
+
+            <div class="flex items-center gap-2 relative z-10">
+                <button type="button" data-site-search class="nav-search-trigger px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5" aria-label="Search site (Ctrl+K)">
+                    <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <span>Search</span>
+                    <span class="search-shortcut-badge hidden sm:inline-block">Ctrl K</span>
+                </button>
+
+                <button type="button" data-theme-toggle class="theme-toggle-btn" aria-label="Toggle light and dark mode">
+                    <svg class="sun-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg class="moon-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+
+                <div class="hidden lg:block">
+                    <a href="contact.html" class="btn-navy text-[11px] py-2 px-4 shadow-lg shadow-blue-500/10 hover:shadow-blue-500/30">
+                        Contact
+                    </a>
+                </div>
+
+                <button type="button" id="mobile-menu-button" class="hamburger-btn md:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden absolute top-[calc(100%+10px)] left-0 w-full backdrop-blur-2xl p-5 rounded-2xl shadow-2xl flex flex-col gap-2 mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+        <button type="button" data-site-search class="mobile-search-btn flex items-center justify-center gap-2 p-3 rounded-xl text-xs font-semibold mb-1">
+            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <span>Search site (Ctrl+K)</span>
+        </button>
+        <a href="resources.html" class="mobile-nav-item text-sm font-semibold p-2.5 rounded-xl transition-all">Resources</a>
+        <a href="setup.html" class="mobile-nav-item text-sm font-semibold p-2.5 rounded-xl transition-all">Setup</a>
+        <a href="reviews.html" class="mobile-nav-item text-sm font-semibold p-2.5 rounded-xl transition-all">Reviews</a>
+        <a href="about.html" aria-current="page" class="mobile-nav-item active text-sm font-semibold p-2.5 rounded-xl transition-all">About</a>
+        <div class="h-px my-1.5 mobile-drawer-divider"></div>
+        <a href="contact.html" class="text-sm font-bold text-center text-blue-400 p-2.5 bg-blue-500/10 hover:bg-blue-500/20 rounded-xl transition-all">Contact</a>
+    </div>
+</header>
+
+<div id="mobile-menu-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+</div>
     <main tabindex="-1" id="main-content" class="page-main">
         <div class="page-shell">
             <header class="page-hero">
@@ -47,16 +114,67 @@
                 </div>
             </header>
             <div class="about-layout">
-                <aside class="profile-panel"><div class="profile-mark"><img src="images/website-logo.png" alt="Bepsi" width="112" height="112"></div><h2>Bepsi</h2><p class="profile-description">PC hardware &amp; audio</p><dl class="profile-facts"><div><dt>Location</dt><dd>London</dd></div><div><dt>Discord</dt><dd>theukgovernment</dd></div></dl><a href="contact.html" class="profile-contact">Get in touch <span aria-hidden="true">↗</span></a></aside>
+                <aside class="profile-panel"><div class="profile-mark"><img src="images/website-logo.png" alt="Bepsi" width="887" height="245"></div><h2>Bepsi</h2><p class="profile-description">PC hardware &amp; audio</p><dl class="profile-facts"><div><dt>Location</dt><dd>London</dd></div><div><dt>Discord</dt><dd>theukgovernment</dd></div></dl><a href="contact.html" class="profile-contact">Get in touch <span aria-hidden="true">↗</span></a></aside>
                 <div class="about-content"><section class="about-statement"><p class="page-kicker">About this site</p><h2>A place for the<br>things I use and find useful.</h2><p>I'm Bepsi, based in London. I use this site to keep useful hardware resources together and share the gear I use.</p><p>The main sections are the resource library, my setup, and hardware reviews. If a link is broken or you have something useful to add, let me know.</p></section>
                 <a href="setup.html" class="about-desk"><img src="images/optimized/desk-full-1600.webp" alt="My desk with monitors, speakers and peripherals" width="1600" height="1200" loading="lazy" decoding="async"><div><span>The setup</span><strong>PC, peripherals &amp; audio <span aria-hidden="true">↗</span></strong></div></a></div>
             </div>
-            <section class="about-interests" aria-labelledby="interests-heading"><div class="directory-heading"><div><p class="page-kicker">Interests</p><h2 id="interests-heading">Hardware interests</h2></div></div><div class="interest-grid"><article class="interest-card"><span class="interest-number" aria-hidden="true">01</span><h3>Custom keyboards</h3><p>Mechanical keyboards, switches, layouts, and keyboard modifications.</p><a href="resources1.html">Keyboard guides <span aria-hidden="true">↗</span></a></article><article class="interest-card"><span class="interest-number" aria-hidden="true">02</span><h3>Hi-Fi audio</h3><p>Headphones, in-ear monitors, speakers, and the equipment that drives them.</p><a href="setup.html#audio">The audio setup <span aria-hidden="true">↗</span></a></article><article class="interest-card"><span class="interest-number" aria-hidden="true">03</span><h3>Mouse mods &amp; 3D printing</h3><p>Mouse shapes, lightweight shells, and 3D printed modifications.</p><a href="beanmouse-review.html">A mouse mod review <span aria-hidden="true">↗</span></a></article></div></section>
+            <section class="about-interests" aria-labelledby="interests-heading"><div class="directory-heading"><div><p class="page-kicker">Interests</p><h2 id="interests-heading">Hardware interests</h2></div></div><div class="interest-grid"><article class="interest-card"><span class="interest-number" aria-hidden="true">01</span><h3>Custom keyboards</h3><p>Mechanical keyboards, switches, layouts, and keyboard modifications.</p><a href="resources.html">Keyboard guides <span aria-hidden="true">↗</span></a></article><article class="interest-card"><span class="interest-number" aria-hidden="true">02</span><h3>Hi-Fi audio</h3><p>Headphones, in-ear monitors, speakers, and the equipment that drives them.</p><a href="setup.html#audio">The audio setup <span aria-hidden="true">↗</span></a></article><article class="interest-card"><span class="interest-number" aria-hidden="true">03</span><h3>Mouse mods &amp; 3D printing</h3><p>Mouse shapes, lightweight shells, and 3D printed modifications.</p><a href="beanmouse-review.html">A mouse mod review <span aria-hidden="true">↗</span></a></article></div></section>
             <section class="about-resource-note"><h2>Resources and gear</h2><p>The resource library collects spreadsheets, guides, and tools from hardware communities. The setup page lists my PC, peripherals, and audio equipment, while the reviews cover hardware I have used. I update the setup and resource pages as the equipment and links change.</p><details class="previous-project"><summary>Earlier project · AscentCustoms</summary><p>My earlier mouse project, <a href="ascentcustoms.html">AscentCustoms</a>, is kept here for reference.</p></details></section>
             <aside class="page-footnote"><p>Useful links, a list of my gear, and reviews based on my experience with it.</p><a href="contact.html">Get in touch <span aria-hidden="true">↗</span></a></aside></div>
     </main>
 
-    <div id="footer-placeholder"></div>
-    <script src="main.js"></script>
+    <div id="footer-placeholder" data-prerendered="true">
+<footer class="site-footer relative mt-32 backdrop-blur-md overflow-hidden">
+    <div class="absolute right-0 bottom-0 w-80 h-80 rounded-full bg-blue-500/5 blur-[80px] pointer-events-none z-0" aria-hidden="true"></div>
+    <div class="absolute left-0 bottom-0 w-80 h-80 rounded-full bg-indigo-500/5 blur-[80px] pointer-events-none z-0" aria-hidden="true"></div>
+
+    <div class="container relative mx-auto px-6 py-14 z-10">
+        <div class="footer-main flex flex-col md:flex-row justify-between items-center gap-8 pb-10">
+            <div class="text-center md:text-left">
+                <div class="flex items-center gap-2 justify-center md:justify-start mb-3">
+                    <img src="images/website-logo.png" alt="Bepsi" width="887" height="245" loading="lazy" decoding="async" class="h-7 w-auto opacity-90 hover:opacity-100 transition-opacity duration-300">
+                </div>
+                <p class="text-xs leading-relaxed max-w-sm footer-tagline">
+                    Hardware resources, reviews, and the gear I use.<br>Based in London.
+                </p>
+            </div>
+
+            <nav class="footer-site-nav" aria-label="Footer navigation">
+                <a href="resources.html">Resources</a><a href="setup.html">Setup</a>
+                <a href="reviews.html">Reviews</a><a href="articles.html">Articles</a>
+                <a href="about.html">About</a><a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="footer-socials flex gap-4">
+                <a href="https://x.com/Bepsi_Bottle" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="footer-social-btn p-2.5 rounded-full transition-all duration-300">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <button type="button" data-copy="theukgovernment" title="Copy Discord: theukgovernment" aria-label="Copy Discord username theukgovernment" class="footer-social-btn p-2.5 rounded-full transition-all duration-300 cursor-pointer">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                </button>
+                <a href="mailto:sandra@blowyournanstitscleanoff.shop" aria-label="Send Email" class="footer-social-btn p-2.5 rounded-full transition-all duration-300">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-meta mt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <p class="text-[11px] font-medium footer-copyright">&copy; <span id="current-year">2026</span> Bepsi. All rights reserved.</p>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button type="button" data-scroll-top class="text-[11px] font-medium flex items-center gap-1.5 transition-colors footer-top-link">
+                    Back to Top <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+                </button>
+                <a href="https://ko-fi.com/bepsiiiiii" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold flex items-center gap-1.5 transition-colors duration-300 hover:text-[#ff5e5b] footer-kofi-link">
+                    <svg class="w-4 h-4 text-[#ff5e5b]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723S0 4.605 0 5.417V17.83s.723.812 1.446.812h12.18s1.446.04 1.446-1.584c0 0 3.328.325 5.856-1.583 2.531-1.91 3.824-3.567 3.824-3.567s.148-1.583-.871-2.964zm-5.02 5.03c-1.393.754-3.218.423-3.218.423V7.202h3.218s2.518-.113 2.518 3.107c0 3.224-2.518 3.669-2.518 3.669z"/></svg>
+                    Support on Ko-fi
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
 </body>
 </html>

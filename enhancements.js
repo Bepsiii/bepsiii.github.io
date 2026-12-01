@@ -9,7 +9,7 @@
     const pages = [
         ['Home', '/', 'Resources, gear and reviews'],
         ['About Bepsi', '/about.html', 'Background, interests and community'],
-        ['Resource library', '/resources1.html', 'Spreadsheets, keyboards, mice, audio and monitors'],
+        ['Resource library', '/resources.html', 'Spreadsheets, keyboards, mice, audio and monitors'],
         ['Hardware reviews', '/reviews.html', 'Hands-on audio, mini PC and mouse reviews'],
         ['My setup', '/setup.html', 'Workstation, peripherals, headphones, audio and home lab'],
         ['Articles and notes', '/articles.html', 'Writing and project notes'],
@@ -32,7 +32,7 @@
     let selected = 0;
     let gearRequest;
     let gearLoading = false;
-    // Read the current inventory rather than maintaining a second set of specs.
+
     const loadGear = () => {
         if (gearRequest) return gearRequest;
         gearLoading = true;
@@ -61,12 +61,14 @@
         })().catch(() => {}).finally(() => { gearLoading = false; if (dialog.open) render(); });
         return gearRequest;
     };
+
     const updateSelection = () => {
         const links = [...results.querySelectorAll('a')];
         links.forEach((link, i) => link.classList.toggle('is-selected', i === selected));
         input.setAttribute('aria-describedby', links[selected]?.id || 'search-title');
         links[selected]?.scrollIntoView({ block: 'nearest' });
     };
+
     const render = () => {
         const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
         results.replaceChildren();
@@ -83,10 +85,13 @@
         selected = 0;
         updateSelection();
     };
+
     const open = () => {
         if (dialog.open) return;
         opener = document.activeElement;
-        document.getElementById('mobile-menu-button')?.getAttribute('aria-expanded') === 'true' && document.getElementById('mobile-menu-button').click();
+        if (document.getElementById('mobile-menu-button')?.getAttribute('aria-expanded') === 'true') {
+            document.getElementById('mobile-menu-button').click();
+        }
         input.value = '';
         dialog.showModal();
         document.body.classList.add('search-open');
@@ -94,14 +99,17 @@
         render();
         input.focus();
     };
+
     document.addEventListener('click', event => {
-        if (event.target.closest('[data-site-search]')) open();
-        if (event.target.closest('[data-close-search]')) dialog.close();
+        if (event.target?.closest?.('[data-site-search]')) open();
+        if (event.target?.closest?.('[data-close-search]')) dialog.close();
     });
-    dialog.addEventListener('click', event => { if (event.target === dialog && !event.target.closest('.command-top')) {
-        const rect = dialog.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    } });
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog && !event.target.closest('.command-top')) {
+            const rect = dialog.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+        }
+    });
     dialog.addEventListener('close', () => {
         document.body.classList.remove('search-open');
         opener?.focus({ preventScroll: true });
@@ -114,17 +122,21 @@
             event.preventDefault();
             selected = (selected + (event.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
             updateSelection();
-        } else if (event.key === 'Enter') { event.preventDefault(); links[selected].click(); }
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            links[selected].click();
+        }
     });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && dialog.open) { event.preventDefault(); dialog.close(); return; }
-        const typing = event.target.matches('input, textarea, select, [contenteditable="true"]');
+        const typing = event.target?.matches?.('input, textarea, select, [contenteditable="true"]');
         if ((event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey)) || (event.key === '/' && !typing)) {
-            event.preventDefault(); open();
+            event.preventDefault();
+            open();
         }
     });
 
-    // Review filters preserve their state in a shareable URL.
+    // Review directory search & category filters
     const listing = document.querySelector('[data-review-card]')?.parentElement;
     if (listing) {
         const oldFilter = document.querySelector('[data-review-filter]')?.parentElement;
@@ -168,19 +180,27 @@
         readURL();
     }
 
-    // Save resource cards locally; this works even when persistence is unavailable.
+    // Saved resources bookmarking
     const resourceItems = [...document.querySelectorAll('.resource-item')];
     if (resourceItems.length) {
         let saved = new Set();
-        try { const value = JSON.parse(localStorage.getItem('bepsi-saved-resources') || '[]'); if (Array.isArray(value)) saved = new Set(value.filter(item => typeof item === 'string')); } catch {}
+        try {
+            const value = JSON.parse(localStorage.getItem('bepsi-saved-resources') || '[]');
+            if (Array.isArray(value)) saved = new Set(value.filter(item => typeof item === 'string'));
+        } catch {}
         const status = create('p', 'saved-summary');
         status.setAttribute('role', 'status');
         status.setAttribute('aria-live', 'polite');
         document.querySelector('#filter-container, #dashboard-filter-container')?.before(status);
         const buttons = [];
         const sync = () => {
-            buttons.forEach(({ button, key, item }) => { item.dataset.resourceSaved = String(saved.has(key)); button.setAttribute('aria-pressed', String(saved.has(key))); button.textContent = saved.has(key) ? '★ Saved' : '☆ Save resource'; });
-            status.textContent = `${buttons.filter(item => saved.has(item.key)).length} resources saved on this device`;
+            buttons.forEach(({ button, key, item }) => {
+                item.dataset.resourceSaved = String(saved.has(key));
+                button.setAttribute('aria-pressed', String(saved.has(key)));
+                button.textContent = saved.has(key) ? '★ Saved' : '☆ Save resource';
+            });
+            const n = buttons.filter(item => saved.has(item.key)).length;
+            status.textContent = `${n} ${n === 1 ? 'resource' : 'resources'} saved on this device`;
             document.dispatchEvent(new Event('resource-saved-change'));
         };
         resourceItems.forEach(item => {
@@ -199,13 +219,15 @@
             });
         });
         const savedLabel = create('label', 'saved-filter');
-        const savedOnly = create('input'); savedOnly.type = 'checkbox'; savedOnly.id = 'saved-resources-only';
+        const savedOnly = create('input');
+        savedOnly.type = 'checkbox';
+        savedOnly.id = 'saved-resources-only';
         savedLabel.append(savedOnly, document.createTextNode(' Show saved resources only'));
         status.after(savedLabel);
         sync();
     }
 
-    // A generated contents list uses each review's actual section headings.
+    // Review table of contents & focus reading controls
     if (location.pathname.endsWith('-review.html')) {
         const main = document.querySelector('main');
         const headings = [...main.querySelectorAll('h2, h3')].filter(heading => !heading.closest('header') && heading.textContent.trim());
@@ -213,30 +235,28 @@
         const words = main.textContent.trim().split(/\s+/).length;
         tools.append(create('span', 'reading-time', `${Math.max(1, Math.ceil(words / 220))} min read`));
         const focus = create('button', 'icon-button', 'Focus reading');
-        focus.type = 'button'; focus.setAttribute('aria-pressed', 'false');
-        focus.addEventListener('click', () => { const enabled = document.body.classList.toggle('reading-focus'); focus.setAttribute('aria-pressed', String(enabled)); focus.textContent = enabled ? 'Exit focus reading' : 'Focus reading'; });
+        focus.type = 'button';
+        focus.setAttribute('aria-pressed', 'false');
+        focus.addEventListener('click', () => {
+            const enabled = document.body.classList.toggle('reading-focus');
+            focus.setAttribute('aria-pressed', String(enabled));
+            focus.textContent = enabled ? 'Exit focus reading' : 'Focus reading';
+        });
         tools.append(focus);
         if (headings.length > 1) {
             const details = create('details', 'article-contents');
             details.append(create('summary', '', 'On this page'));
-            const nav = create('nav'); nav.setAttribute('aria-label', 'Review contents');
+            const nav = create('nav');
+            nav.setAttribute('aria-label', 'Review contents');
             headings.forEach((heading, i) => {
                 heading.id ||= `review-section-${i + 1}`;
                 const link = create('a', '', heading.textContent.trim());
-                link.href = `#${heading.id}`; nav.append(link);
+                link.href = `#${heading.id}`;
+                nav.append(link);
             });
-            details.append(nav); tools.append(details);
+            details.append(nav);
+            tools.append(details);
         }
         (main.querySelector('h1')?.closest('section, header') || main.querySelector('h1'))?.after(tools);
     }
-    const top = create('button', 'return-top', '↑');
-    top.type = 'button'; top.setAttribute('aria-label', 'Back to top'); top.hidden = true;
-    top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
-    document.body.append(top);
-    let scrollPending = false;
-    window.addEventListener('scroll', () => {
-        if (scrollPending) return;
-        scrollPending = true;
-        requestAnimationFrame(() => { top.hidden = window.scrollY < 600; scrollPending = false; });
-    }, { passive: true });
 })();

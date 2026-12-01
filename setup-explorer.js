@@ -123,7 +123,8 @@
     audioLists.forEach((list, index) => {
         const card = list.parentElement; const title = card.querySelector('[data-audio-title]')?.textContent.trim() || 'Audio';
         const button = make('button', 'audio-node'); button.type = 'button';
-        button.append(make('span', 'audio-node-index', `0${index + 1}`), make('strong', '', title), make('span', 'audio-node-count', `${list.children.length} items`));
+        const count = list.children.length;
+        button.append(make('span', 'audio-node-index', `0${index + 1}`), make('strong', '', title), make('span', 'audio-node-count', `${count} ${count === 1 ? 'item' : 'items'}`));
         button.addEventListener('click', () => {
             card.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
             card.classList.add('gear-highlight'); setTimeout(() => card.classList.remove('gear-highlight'), 1800);

@@ -58,7 +58,7 @@ const assert = require('node:assert/strict');
   assert.equal(await page.locator('[data-review-card]:visible').count(), 0);
   await page.locator('[data-reset-reviews]').click();
   assert.equal(await page.locator('[data-review-card]:visible').count(), 6);
-  await visit('resources1.html');
+  await visit('resources.html');
   const save = page.locator('.save-resource').first();
   await save.click();
   assert.equal(await save.getAttribute('aria-pressed'), 'true');
@@ -178,7 +178,7 @@ const assert = require('node:assert/strict');
   await page.route('https://formspree.io/**', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await page.locator('#contact-form button[type=submit]').click();
   await page.waitForSelector('#contact-form-success', { state: 'visible' });
-  const files = fs.readdirSync('.').filter(name => name.endsWith('.html') && !['header.html', 'footer.html', 'template.html', 'components.html'].includes(name));
+  const files = fs.readdirSync('.').filter(name => name.endsWith('.html') && !['header.html', 'footer.html', 'resources1.html'].includes(name));
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const file of files) {
@@ -245,7 +245,7 @@ const assert = require('node:assert/strict');
   await motionPage.screenshot({ path: '.qa/home-light.png' });
   assert.deepEqual(motionErrors, []);
   await motionPage.emulateMedia({ reducedMotion: 'no-preference' });
-  for (const [file, mode] of [['resources1.html', 'lattice'], ['reviews.html', 'orbits'], ['contact.html', 'waveform'], ['setup.html', 'rig']]) {
+  for (const [file, mode] of [['resources.html', 'lattice'], ['reviews.html', 'orbits'], ['contact.html', 'waveform'], ['setup.html', 'rig']]) {
     await motionPage.goto('http://127.0.0.1:8123/' + file);
     const sculpture = motionPage.locator(`[data-scene="${mode}"]`);
     await sculpture.scrollIntoViewIfNeeded();
@@ -267,7 +267,7 @@ const assert = require('node:assert/strict');
   await motionContext.close();
   await page.reload(); await page.waitForSelector('#navbar');
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-  for (const file of ['resources1.html', 'reviews.html', 'setup.html', 'beanmouse-review.html']) {
+  for (const file of ['resources.html', 'reviews.html', 'setup.html', 'beanmouse-review.html']) {
     await visit(file);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false, 'Light theme overflow on ' + file);
@@ -289,14 +289,14 @@ const assert = require('node:assert/strict');
   assert.equal(await blockedPage.locator('#scene-toggle').isVisible(), false);
   await blockedPage.locator('#navbar [data-site-search]').first().click();
   assert.equal(await blockedPage.locator('.command-dialog').evaluate(el => el.open), true);
-  await blockedPage.goto('http://127.0.0.1:8123/resources1.html');
+  await blockedPage.goto('http://127.0.0.1:8123/resources.html');
   await blockedPage.waitForFunction(() => document.querySelector('[data-scene]').dataset.sceneState === 'fallback');
   assert.equal(await blockedPage.locator('.resource-item').count(), 19);
   assert.deepEqual(blockedErrors, []);
   await blocked.close();
   const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
   const staticPage = await staticContext.newPage();
-  for (const file of ['resources1.html', 'setup.html', 'beanmouse-review.html', 'vzmoreax9max-review.html']) {
+  for (const file of ['resources.html', 'setup.html', 'beanmouse-review.html', 'vzmoreax9max-review.html']) {
     await staticPage.goto('http://127.0.0.1:8123/' + file);
     assert.equal(await staticPage.locator('h1').count(), 1);
     assert.equal(await staticPage.locator('noscript nav').isVisible(), true);
