@@ -11,8 +11,8 @@ The committed HTML, CSS, JavaScript, and images are ready to serve directly on G
 - `setup.html` & `setup-explorer.js` — Interactive desk hotspot explorer, sticky section browser, audio category overview, and 3D workstation schematic.
 - `reviews.html` & `*-review.html` — Hardware review directory and long-form reviews with reading progress, focus mode, text sizing, and photo lightbox (`reading-experience.js`).
 - `header.html` & `footer.html` — Shared navigation and footer templates, pre-rendered directly into every HTML page via `scripts/build-static.ps1` for zero-CLS instant paint.
-- `assets/site.min.css` — Unified, minified stylesheet compiled from `assets/utilities.css`, `style.css`, `refresh.css`, `site-refinement.css`, `polish.css`, `scenes.css`, `pages.css`, `setup-refinement.css`, `reading.css`, and `vzmore-review.css`.
-- `main.js`, `enhancements.js`, `pages.js`, & `visual-polish.js` — Lean vanilla ES2022 controllers for theme switching, `Ctrl+K` search, unified scroll progress ring, mobile drawer focus trap, form validation, pointer spotlights, and scroll reveals.
+- `assets/core.min.css`, `assets/pages.min.css`, `assets/setup.min.css`, & `assets/reading.min.css` — Route-split, pruned, minified stylesheets compiled via `scripts/build-static.ps1` (with unused Tailwind utilities pruned automatically).
+- `assets/app.min.js`, `assets/pages.min.js`, `assets/setup-explorer.min.js`, `assets/reading.min.js`, `assets/home-scene.min.js`, & `assets/page-scenes.min.js` — Bundled, minified vanilla ES2022 scripts generated from the source `.js` files.
 - `home-scene.js` & `page-scenes.js` — Lazy-loaded Three.js 0.169.0 (`assets/vendor/three.module.min.js`) scenes that probe WebGL and `prefers-reduced-motion` before downloading Three.js, pause offscreen, and recover cleanly from context loss.
 - `images/optimized/` — Responsive WebP and JPEG assets.
 

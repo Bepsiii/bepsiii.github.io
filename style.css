@@ -269,58 +269,7 @@ a {
 }
 
 /* ==========================================================================
-   6. Background System: Grid, Scanlines & Glows
-   ========================================================================== */
-.bg-grid-pattern {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background-image: radial-gradient(var(--grid-dot-color) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 100%);
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 100%);
-    opacity: 0.95;
-}
-
-.glow-blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    -webkit-filter: blur(80px);
-    pointer-events: none;
-    opacity: 0.1;
-    z-index: 0;
-    mix-blend-mode: screen;
-    /* Static transform instead of animated — saves continuous GPU compositing */
-    transform: translate(20px, -30px) scale(1.05);
-}
-
-[data-theme="light"] .glow-blob {
-    opacity: 0.15;
-    mix-blend-mode: multiply;
-}
-
-/* Scanlines disabled by default for performance (full-screen repaint layer).
-   Add class "scanlines-enabled" to body to re-enable. */
-.scanlines {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.08) 50%, rgba(0,0,0,0.08));
-    background-size: 100% 4px;
-    z-index: 9990;
-    opacity: 0;
-    display: none;
-}
-
-.scanlines-enabled .scanlines {
-    display: block;
-    opacity: var(--scanline-opacity);
-}
-
-/* ==========================================================================
-   7. Premium Cards & Parallax Glass Engine (Features 7 & Micro-Interactions)
+   7. Premium Cards & Parallax Glass Engine
    ========================================================================== */
 .soft-card {
     background: var(--bg-card);

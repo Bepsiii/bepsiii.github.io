@@ -3,7 +3,8 @@
  * Lean, zero-bloat vanilla ES2022 module.
  */
 
-const SITE_ROOT = new URL('.', document.currentScript?.src || document.baseURI);
+const SCRIPT_URL = document.currentScript?.src || document.baseURI;
+const SITE_ROOT = new URL(SCRIPT_URL.includes('/assets/') ? '../' : '.', SCRIPT_URL);
 const SafeStorage = {
     get(kind, key) { try { return window[kind].getItem(key); } catch { return null; } },
     set(kind, key, value) { try { window[kind].setItem(key, value); } catch {} }

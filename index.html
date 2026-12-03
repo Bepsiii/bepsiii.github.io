@@ -7,12 +7,10 @@
     <meta name="author" content="Bepsi">
     <meta name="theme-color" content="#080d18">
     <title>Bepsi | Resources, gear &amp; reviews</title>
-    <link rel="icon" type="image/png" href="images/website-logo.png">
+    <link rel="icon" type="image/png" href="images/optimized/favicon-64.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
-    <script src="enhancements.js" defer></script>
-    <script type="module" src="home-scene.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;family=Space+Grotesk:wght@500..700&amp;display=swap">
     <meta name="description" content="Hardware resources, hands-on gear reviews, and Bepsi&apos;s PC, peripheral, and audio setup. Based in London.">
     <link rel="canonical" href="https://bepsiii.github.io/">
     <meta property="og:site_name" content="Bepsi">
@@ -25,9 +23,10 @@
     <meta name="twitter:title" content="Bepsi | Resources, gear &amp; reviews">
     <meta name="twitter:description" content="Hardware resources, hands-on gear reviews, and Bepsi&apos;s PC, peripheral, and audio setup. Based in London.">
     <meta name="twitter:image" content="https://bepsiii.github.io/images/optimized/setup-setup1-1280.webp">
-    <link rel="stylesheet" href="assets/site.min.css">
-    <script src="main.js" defer></script>
-    <script src="visual-polish.js" defer></script>
+    <link rel="preload" as="image" href="images/optimized/setup-setup1-1280.webp" imagesrcset="images/optimized/setup-setup1-640.webp 640w, images/optimized/setup-setup1-1280.webp 1280w" imagesizes="(max-width: 767px) 90vw, 560px" fetchpriority="high">
+    <link rel="stylesheet" href="assets/core.min.css">
+    <script src="assets/app.min.js" defer></script>
+    <script type="module" src="assets/home-scene.min.js"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bepsi","url":"https://bepsiii.github.io/","description":"Hardware resources, hands-on gear reviews, and Bepsi's PC, peripheral, and audio setup. Based in London."}</script>
 </head>
 <body class="home-page">
@@ -42,7 +41,7 @@
     <div class="container relative mx-auto px-6 py-2.5">
         <div class="flex justify-between items-center">
             <a href="index.html" class="flex items-center gap-3 group relative z-10" aria-label="Bepsi Home">
-                <img src="images/website-logo.png" alt="Bepsi" width="887" height="245" class="h-9 w-auto relative hover:scale-105 transition-transform duration-300">
+                <img src="images/optimized/website-logo-2x.png" alt="Bepsi" width="320" height="88" decoding="async" class="h-9 w-auto relative hover:scale-105 transition-transform duration-300">
             </a>
 
             <nav class="hidden md:flex items-center gap-1 p-1 rounded-full backdrop-blur-md navbar-pill-nav" aria-label="Main Navigation">
@@ -163,7 +162,7 @@
         <div class="footer-main flex flex-col md:flex-row justify-between items-center gap-8 pb-10">
             <div class="text-center md:text-left">
                 <div class="flex items-center gap-2 justify-center md:justify-start mb-3">
-                    <img src="images/website-logo.png" alt="Bepsi" width="887" height="245" loading="lazy" decoding="async" class="h-7 w-auto opacity-90 hover:opacity-100 transition-opacity duration-300">
+                    <img src="images/optimized/website-logo-2x.png" alt="Bepsi" width="320" height="88" loading="lazy" decoding="async" class="h-7 w-auto opacity-90 hover:opacity-100 transition-opacity duration-300">
                 </div>
                 <p class="text-xs leading-relaxed max-w-sm footer-tagline">
                     Hardware resources, reviews, and the gear I use.<br>Based in London.

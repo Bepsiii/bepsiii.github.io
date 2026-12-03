@@ -132,7 +132,8 @@ body { text-rendering: optimizeLegibility; }
 .home-page .review-preview h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.25; margin-block: 14px; }
 .home-page .review-preview p { line-height: 1.8; margin-bottom: 26px; }
 .home-page .review-preview-content .card-link { margin-top: 0; }
-.home-page .review-preview[href="geekoma5pro-review.html"] .review-image img { object-fit: contain; }
+.home-page .review-preview[href="geekoma5pro-review.html"] .review-image img,
+.home-page .review-preview[href="vzmoreax9max-review.html"] .review-image img { object-fit: contain; background: #04091b; }
 
 @media (max-width: 1099px) {
   .home-page .review-preview { grid-template-columns: 1fr; }

@@ -7,11 +7,8 @@
     <title>Reviews - Bepsi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
-    <link rel="icon" type="image/png" href="images/website-logo.png">
-    <script src="pages.js" defer></script>
-    <script type="module" src="page-scenes.js"></script>
-    <script src="enhancements.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;family=Space+Grotesk:wght@500..700&amp;display=swap">
+    <link rel="icon" type="image/png" href="images/optimized/favicon-64.png">
     <meta name="theme-color" content="#080d18">
     <meta name="description" content="Hands-on reviews and benchmarks of mini PCs, in-ear monitors, wireless audio, and 3D printed mouse mods.">
     <link rel="canonical" href="https://bepsiii.github.io/reviews.html">
@@ -25,9 +22,12 @@
     <meta name="twitter:title" content="Hardware Reviews — Bepsi">
     <meta name="twitter:description" content="Hands-on reviews and benchmarks of mini PCs, in-ear monitors, wireless audio, and 3D printed mouse mods.">
     <meta name="twitter:image" content="https://bepsiii.github.io/images/optimized/vzmore-ix9-cover-1280.jpg">
-    <link rel="stylesheet" href="assets/site.min.css">
-    <script src="main.js" defer></script>
-    <script src="visual-polish.js" defer></script>
+    <link rel="preload" as="image" href="images/optimized/vzmore-ix9-cover-1280.jpg" imagesrcset="images/optimized/vzmore-ix9-cover-640.jpg 640w, images/optimized/vzmore-ix9-cover-1280.jpg 1280w" imagesizes="(max-width: 700px) 100vw, 60vw" fetchpriority="high">
+    <link rel="stylesheet" href="assets/core.min.css">
+    <link rel="stylesheet" href="assets/pages.min.css">
+    <script src="assets/app.min.js" defer></script>
+    <script src="assets/pages.min.js" defer></script>
+    <script type="module" src="assets/page-scenes.min.js"></script>
 </head>
 <body class="editorial-page reviews-page selection:bg-blue-500 selection:text-white">
     <noscript><nav class="noscript-links" aria-label="Main navigation"><a href="/">Home</a><a href="/reviews.html">Reviews</a><a href="/resources.html">Resources</a><a href="/setup.html">Setup</a><a href="/contact.html">Contact</a></nav></noscript>
@@ -42,7 +42,7 @@
     <div class="container relative mx-auto px-6 py-2.5">
         <div class="flex justify-between items-center">
             <a href="index.html" class="flex items-center gap-3 group relative z-10" aria-label="Bepsi Home">
-                <img src="images/website-logo.png" alt="Bepsi" width="887" height="245" class="h-9 w-auto relative hover:scale-105 transition-transform duration-300">
+                <img src="images/optimized/website-logo-2x.png" alt="Bepsi" width="320" height="88" decoding="async" class="h-9 w-auto relative hover:scale-105 transition-transform duration-300">
             </a>
 
             <nav class="hidden md:flex items-center gap-1 p-1 rounded-full backdrop-blur-md navbar-pill-nav" aria-label="Main Navigation">
@@ -116,8 +116,8 @@
             <div class="review-fallback-filters" aria-label="Review categories">
                 <button type="button" data-review-filter="all" class="filter-btn active">All categories (6)</button><button type="button" data-review-filter="iem" class="filter-btn">IEMs &amp; audio (2)</button><button type="button" data-review-filter="minipc" class="filter-btn">Mini PCs (3)</button><button type="button" data-review-filter="mousemod" class="filter-btn">Mouse mods (1)</button>
             </div>
-            <div class="reviews-directory"><a href="vzmoreix9max-review.html" data-review-card data-category="minipc" class="directory-review">
-                    <div class="directory-review-image"><img src="images/optimized/vzmore-ix9-cover-1280.jpg" srcset="images/optimized/vzmore-ix9-cover-640.jpg 640w, images/optimized/vzmore-ix9-cover-1280.jpg 1280w" sizes="(max-width: 700px) 100vw, 50vw" alt="VZMORE iX9 Max mini PC — the r/PcBuild review" loading="lazy" decoding="async" width="1280" height="729"><span class="review-image-label">Mini PC</span><span class="review-image-index" aria-hidden="true">01</span></div>
+            <div class="reviews-directory"><a href="vzmoreix9max-review.html" data-review-card data-category="minipc" class="directory-review directory-review-featured">
+                    <div class="directory-review-image"><img src="images/optimized/vzmore-ix9-cover-1280.jpg" srcset="images/optimized/vzmore-ix9-cover-640.jpg 640w, images/optimized/vzmore-ix9-cover-1280.jpg 1280w" sizes="(max-width: 700px) 100vw, 60vw" alt="VZMORE iX9 Max mini PC — the r/PcBuild review" loading="eager" fetchpriority="high" decoding="async" width="1280" height="729"><span class="review-image-label">Latest · Mini PC</span><span class="review-image-index" aria-hidden="true">01</span></div>
                     <div class="directory-review-body"><time datetime="2026-11-19">November 19, 2026</time><h3>VZMORE iX9 Max</h3><p>Core Ultra 9 185H and Intel Arc graphics, with gaming, 65W thermals, Linux, and local AI testing.</p><span class="directory-review-link">Read the review <span aria-hidden="true">↗</span></span></div>
                 </a><a href="vzmoreax9max-review.html" data-review-card data-category="minipc" class="directory-review">
                     <div class="directory-review-image"><img src="images/optimized/vzmore-cover-1280.webp" srcset="images/optimized/vzmore-cover-640.webp 640w, images/optimized/vzmore-cover-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 50vw" alt="VZMORE AX9 Max mini PC — the r/PcBuild review" loading="lazy" decoding="async" width="1280" height="720"><span class="review-image-label">Mini PC</span><span class="review-image-index" aria-hidden="true">02</span></div>
@@ -147,7 +147,7 @@
         <div class="footer-main flex flex-col md:flex-row justify-between items-center gap-8 pb-10">
             <div class="text-center md:text-left">
                 <div class="flex items-center gap-2 justify-center md:justify-start mb-3">
-                    <img src="images/website-logo.png" alt="Bepsi" width="887" height="245" loading="lazy" decoding="async" class="h-7 w-auto opacity-90 hover:opacity-100 transition-opacity duration-300">
+                    <img src="images/optimized/website-logo-2x.png" alt="Bepsi" width="320" height="88" loading="lazy" decoding="async" class="h-7 w-auto opacity-90 hover:opacity-100 transition-opacity duration-300">
                 </div>
                 <p class="text-xs leading-relaxed max-w-sm footer-tagline">
                     Hardware resources, reviews, and the gear I use.<br>Based in London.

@@ -17,9 +17,9 @@
     --page-accent: #3a5d91;
     --page-faint: #63748e;
 }
-.editorial-page .page-main { padding: 152px 0 72px; }
+.editorial-page .page-main { padding: 124px 0 64px; }
 .page-shell { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
-.page-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 36px; align-items: center; padding-bottom: 56px; margin-bottom: 52px; border-bottom: 1px solid var(--page-border); }
+.page-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 36px; align-items: center; padding-bottom: 38px; margin-bottom: 42px; border-bottom: 1px solid var(--page-border); }
 .page-hero-copy { position: relative; z-index: 2; }
 .page-kicker { display: flex; align-items: center; gap: 10px; color: var(--page-faint); font-size: .68rem; font-weight: 600; letter-spacing: .15em; line-height: 1.6; text-transform: uppercase; }
 .page-kicker > span:empty { width: 6px; height: 6px; border-radius: 50%; background: var(--page-accent); }
@@ -43,7 +43,8 @@
 
 /* Resources remain native links, with the existing filter and saved state. */
 .resource-layout { display: grid; grid-template-columns: 278px minmax(0, 1fr); gap: 38px; align-items: start; }
-.resource-sidebar { position: sticky; top: 110px; }
+.resource-sidebar { position: sticky; top: 104px; transition: top .35s cubic-bezier(0.16, 1, 0.3, 1); }
+body.nav-hidden .resource-sidebar, body.nav-hidden .profile-panel, body.nav-hidden .project-visuals { top: 24px; }
 .resource-search-panel label, .resource-filter-panel > h2 { display: block; color: var(--page-ink); font-size: .82rem; font-weight: 600; margin-bottom: 16px; }
 .resource-search-field { position: relative; }
 .resource-search-field > span { position: absolute; left: 15px; top: 7px; color: var(--page-faint); font-size: 1.5rem; }
@@ -65,16 +66,19 @@
 .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .resource-card { position: relative; min-width: 0; padding: 25px; display: flex; flex-direction: column; background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 12px; transition: border-color .25s, box-shadow .25s; }
 .resource-card:hover { border-color: #9bbff055; box-shadow: 0 12px 35px #0000000d; }
-.resource-featured { grid-column: 1 / -1; background: linear-gradient(135deg, #8cb5ee0e, transparent), var(--page-surface); }
-.resource-featured::after { content: ''; position: absolute; right: 30px; top: 50px; width: 130px; height: 130px; border: 1px solid var(--page-border); border-radius: 50%; box-shadow: inset 0 0 0 25px var(--page-surface), inset 0 0 0 26px var(--page-border); opacity: .5; pointer-events: none; }
-.resource-card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 23px; }
+.resource-featured { grid-column: 1 / -1; background: linear-gradient(135deg, #60a5fa18, transparent 60%), var(--page-surface); border-top: 2px solid var(--page-accent); }
+.resource-card[data-category="warning"] { border-color: #f59e0b3d; background: linear-gradient(145deg, #f59e0b0a, transparent 55%), var(--page-surface); }
+.resource-card[data-category="warning"] .resource-category { color: #fbbf24; }
+[data-theme="light"] .resource-card[data-category="warning"] { border-color: #d9770644; background: linear-gradient(145deg, #fef3c755, transparent 55%), var(--page-surface); }
+[data-theme="light"] .resource-card[data-category="warning"] .resource-category { color: #b45309; }
+.resource-card-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
 .resource-category { color: var(--page-accent); font-size: .63rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .resource-number { font-family: ui-monospace, monospace; color: var(--page-faint); font-size: .7rem; }
 .resource-content { position: relative; z-index: 1; flex: 1; }
-.resource-content h3 { max-width: 450px; color: var(--page-ink); font-size: 1.23rem; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; margin-bottom: 12px; }
+.resource-content h3 { max-width: 540px; color: var(--page-ink); font-size: 1.23rem; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; margin-bottom: 12px; }
 .resource-featured h3 { font-size: 1.55rem; }
-.resource-content p { color: var(--page-muted); font-size: .83rem; line-height: 1.8; margin-bottom: 24px; max-width: 570px; }
-.resource-featured .resource-content p { max-width: calc(100% - 125px); }
+.resource-content p { color: var(--page-muted); font-size: .84rem; line-height: 1.8; margin-bottom: 24px; max-width: 640px; }
+.resource-featured .resource-content p { max-width: 68ch; }
 .resource-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid var(--page-border); padding-top: 17px; }
 .resource-card-bottom > span { color: var(--page-faint); font-size: .65rem; }
 .resource-link { color: var(--page-accent); font-weight: 600; font-size: .76rem; display: inline-flex; align-items: center; gap: 10px; }
@@ -83,9 +87,13 @@
 .resource-card .save-resource:hover { color: var(--page-ink); }
 .resource-grid .filter-empty-state { grid-column: 1 / -1; min-height: 300px; padding: 45px 20px; border: 1px dashed var(--page-border); border-radius: 12px; }
 
-/* The four published reviews receive equal, spacious presentation. */
-.reviews-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.directory-review { display: flex; flex-direction: column; background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 12px; overflow: hidden; min-width: 0; transition: border-color .3s, box-shadow .3s; }
+/* Editorial hierarchy: flagship latest review full-width above 2-column archive. */
+.reviews-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.directory-review { display: flex; flex-direction: column; background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 14px; overflow: hidden; min-width: 0; transition: border-color .3s, box-shadow .3s; }
+.directory-review-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; border-top: 2px solid var(--page-accent); }
+.directory-review-featured .directory-review-image { aspect-ratio: 16 / 9; height: 100%; }
+.directory-review-featured .directory-review-body { padding: 34px 36px; justify-content: center; }
+.directory-review-featured .directory-review-body h3 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
 .directory-review[hidden] { display: none; }
 .directory-review:hover { border-color: #9bbff077; box-shadow: 0 24px 60px #0002; }
 .directory-review-image { overflow: hidden; position: relative; aspect-ratio: 1.85; background: #111923; }
@@ -103,18 +111,18 @@
 .review-fallback-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
 .review-fallback-filters[hidden] { display: none; }
 .review-fallback-filters button { color: var(--page-muted); padding: 8px 14px; border: 1px solid var(--page-border); border-radius: 6px; background: var(--page-surface); font-size: .75rem; }
-.reviews-page .browse-toolbar { padding: 0 0 27px; margin-bottom: 0; background: none; border: 0; border-radius: 0; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(170px, .38fr) auto; }
-.reviews-page .browse-toolbar label { color: var(--page-muted); font-size: .72rem; margin-bottom: 9px; }
-.reviews-page .browse-toolbar :is(input, select) { background: var(--page-surface); border-color: var(--page-border); color: var(--page-ink); font: inherit; font-size: .82rem; border-radius: 8px; height: 48px; }
-.reviews-page .browse-toolbar .button { height: 48px; padding: 0 19px; color: var(--page-muted); border-color: var(--page-border); background: var(--page-surface); }
+.reviews-page .browse-toolbar { padding: 18px 22px; margin-bottom: 28px; background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 12px; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(175px, .36fr) auto; }
+.reviews-page .browse-toolbar label { color: var(--page-muted); font-size: .72rem; margin-bottom: 8px; }
+.reviews-page .browse-toolbar :is(input, select) { background: var(--page-surface-soft); border-color: var(--page-border); color: var(--page-ink); font: inherit; font-size: .82rem; border-radius: 8px; height: 46px; }
+.reviews-page .browse-toolbar .button { height: 46px; padding: 0 19px; color: var(--page-muted); border-color: var(--page-border); background: var(--page-surface-soft); }
 .reviews-page .browse-toolbar .browse-count { color: var(--page-faint); font-size: .72rem; }
 
-/* Drafts are visibly drafts, with no pretend article links. */
-.archive-note { display: grid; grid-template-columns: 1fr 1.3fr; gap: 50px; margin-bottom: 52px; border: 1px solid var(--page-border); border-radius: 12px; padding: 35px; background: var(--page-surface-soft); }
+/* Drafts sit in structured recessed editorial cards. */
+.archive-note { display: grid; grid-template-columns: 1fr 1.3fr; gap: 44px; margin-bottom: 44px; border: 1px solid var(--page-border); border-radius: 14px; padding: 32px; background: var(--page-surface-soft); }
 .archive-note h2 { color: var(--page-ink); font-size: 1.85rem; letter-spacing: -.045em; font-weight: 600; margin-top: 10px; }
 .archive-note > p { color: var(--page-muted); line-height: 1.9; font-size: .89rem; }
 .draft-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.draft-card { display: flex; flex-direction: column; border-top: 1px solid var(--page-border); border-bottom: 1px solid var(--page-border); padding: 25px 0; }
+.draft-card { display: flex; flex-direction: column; border: 1px solid var(--page-border); border-radius: 14px; background: var(--page-surface); padding: 26px; }
 .draft-card-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 25px; color: var(--page-faint); font-size: .67rem; text-transform: uppercase; letter-spacing: .08em; }
 .draft-card-top > span:last-child { font-family: ui-monospace, monospace; }
 .draft-card h3 { color: var(--page-ink); font-size: 1.45rem; line-height: 1.35; letter-spacing: -.035em; font-weight: 600; margin-bottom: 16px; }
@@ -125,7 +133,7 @@
 
 /* Personal profile: useful context and the existing desk photograph. */
 .about-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 70px; align-items: start; }
-.profile-panel { background: var(--page-surface); border: 1px solid var(--page-border); padding: 30px; border-radius: 12px; position: sticky; top: 114px; }
+.profile-panel { background: var(--page-surface); border: 1px solid var(--page-border); padding: 30px; border-radius: 14px; position: sticky; top: 104px; transition: top .35s cubic-bezier(0.16, 1, 0.3, 1); }
 .profile-mark { display: inline-flex; align-items: center; justify-content: center; padding: 14px 20px; background: #ffffff06; border: 1px solid var(--page-border); border-radius: 14px; margin-bottom: 24px; }
 .profile-mark img { width: auto; height: 28px; object-fit: contain; }
 .profile-panel h2 { color: var(--page-ink); font-size: 1.9rem; font-weight: 600; letter-spacing: -.05em; }
@@ -158,8 +166,8 @@
 .previous-project a { color: var(--page-accent); }
 
 /* Contact stays a regular Formspree form when scripts are unavailable. */
-.contact-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: 64px; align-items: start; }
-.contact-form-panel { background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 12px; padding: 34px; }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr); gap: 36px; align-items: start; }
+.contact-form-panel { background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 14px; padding: 34px; }
 .contact-panel-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 29px; }
 .contact-panel-heading h2 { color: var(--page-ink); font-size: 1.5rem; letter-spacing: -.035em; font-weight: 600; }
 .contact-panel-heading p { color: var(--page-faint); font-size: .67rem; }
@@ -174,8 +182,8 @@
 .contact-form-panel textarea { min-height: 175px; resize: vertical; }
 .contact-form-panel #contact-form .btn-navy { background: #95b7e6; color: #0a182c !important; box-shadow: none; border-radius: 7px; font-size: .83rem; }
 .contact-form-panel #contact-form .btn-navy:hover { background: #b2cdf2; }
-.contact-direct { padding-top: 12px; }
-.contact-direct > h2 { color: var(--page-ink); font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1.15; font-weight: 600; letter-spacing: -.05em; margin: 20px 0 32px; }
+.contact-direct { background: var(--page-surface); border: 1px solid var(--page-border); border-radius: 14px; padding: 34px; }
+.contact-direct > h2 { color: var(--page-ink); font-size: clamp(1.8rem, 2.6vw, 2.35rem); line-height: 1.18; font-weight: 600; letter-spacing: -.045em; margin: 16px 0 26px; }
 .contact-method { display: flex; align-items: center; gap: 17px; padding: 24px 0; border-top: 1px solid var(--page-border); min-width: 0; }
 .contact-method-icon { color: var(--page-faint); font-size: 1.4rem; font-family: var(--font-headings); width: 28px; flex-shrink: 0; }
 .contact-method > div { flex: 1; min-width: 0; }
@@ -257,6 +265,8 @@
     .resource-card-bottom { align-items: start; }
     .resource-card-bottom > span { display: none; }
     .reviews-directory { gap: 22px; }
+    .directory-review-featured { grid-template-columns: 1fr; }
+    .directory-review-featured .directory-review-body { padding: 23px; }
     .directory-review-body { padding: 23px; }
     .directory-review-body h3 { font-size: 1.3rem; }
     .directory-review-image { aspect-ratio: 1.45; }
@@ -278,9 +288,9 @@
     .about-resource-note { grid-template-columns: 1fr; gap: 20px; }
     .previous-project { grid-column: 1; }
     .about-interests { margin-top: 42px; }
-    .contact-layout { grid-template-columns: 1fr; gap: 35px; }
-    .contact-direct { padding: 0; }
-    .contact-direct > h2 { font-size: 2.1rem; }
+    .contact-layout { grid-template-columns: 1fr; gap: 24px; }
+    .contact-direct { padding: 26px; }
+    .contact-direct > h2 { font-size: 1.9rem; }
     .project-layout { grid-template-columns: 1fr; gap: 28px; }
     .project-visuals { position: static; }
     .ascentcustoms-page .project-content .soft-card { padding: 25px; }

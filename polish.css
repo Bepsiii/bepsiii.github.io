@@ -54,7 +54,7 @@
     color: transparent;
     -webkit-text-fill-color: transparent;
 }
-.home-hero-grid { row-gap: 62px; }
+.home-hero-grid { row-gap: 40px; }
 .hero-showcase {
     position: relative;
     background: linear-gradient(160deg, #111c2ef2, #0b1320f2);
@@ -334,4 +334,10 @@ body.nav-hidden .setup-browser { top: 16px; }
     .hero-scene, .motion-toggle, .desk-explorer, .setup-browser, .audio-overview, .photo-dialog { display: none !important; }
     .inventory-section[hidden] { display: block !important; }
     .polish-reveal { opacity: 1 !important; translate: 0 0 !important; transform: none !important; }
+}
+
+/* Below-the-fold layout/paint skipping for faster initial paint */
+.home-section, .inventory-section, .review-section, .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 520px;
 }
