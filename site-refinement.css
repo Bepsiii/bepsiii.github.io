@@ -23,25 +23,36 @@
 }
 
 #navbar .nav-link-item {
-    padding: 7px 14px;
+    position: relative;
+    padding: 7px 13px;
     font-size: .8rem;
     color: var(--text-muted);
-    border: 1px solid transparent;
+    border: 0;
 }
 
 #navbar .nav-link-item:hover {
     color: var(--text-heading) !important;
-    background: var(--bg-badge);
+    background: transparent;
 }
 
 #navbar .nav-link-item[aria-current="page"] {
     color: var(--text-heading) !important;
-    background: var(--accent-soft);
-    border-color: color-mix(in srgb, var(--accent-navy) 34%, transparent);
+    background: transparent;
+}
+
+#navbar .nav-link-item[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    bottom: 1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-navy);
 }
 
 .nav-search-trigger {
-    background: var(--bg-badge);
+    background: transparent;
     border: 1px solid var(--border-subtle);
     color: var(--text-muted);
 }

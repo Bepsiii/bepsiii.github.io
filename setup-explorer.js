@@ -15,10 +15,10 @@
 
     const mainHeader = document.querySelector('#main-content > div > header');
 
-    // Interactive desk photo hotspot inspector
+    // Interactive desk photo hotspot inspector (integrated quiet label, zero redundant banner clutter)
     const explorer = make('section', 'desk-explorer'); explorer.id = 'desk-explorer';
     explorer.setAttribute('aria-labelledby', 'desk-explorer-title');
-    explorer.innerHTML = '<div class="explorer-heading"><div><h2 id="desk-explorer-title">Desk photo</h2></div><p>Click a pin to see what\'s on the desk.</p></div><div class="explorer-grid"><div class="desk-map"><img class="desk-map-image" src="images/optimized/desk-full-1600.webp" width="1600" height="1200" alt="Desk photo with monitors, speakers, keyboard, mouse, and headphones" loading="eager" decoding="async"><button type="button" class="photo-expand" aria-label="Open full desk photo">↗ Full photo</button></div><div class="desk-inspector"><span class="eyebrow">Selected gear</span><div class="inspector-content" aria-live="polite" aria-atomic="true"></div><div class="inspector-tabs" role="group" aria-label="Select gear category"></div></div></div>';
+    explorer.innerHTML = '<h2 id="desk-explorer-title" class="sr-only">Desk photo</h2><div class="explorer-grid"><div class="desk-map"><img class="desk-map-image" src="images/optimized/desk-full-1600.webp" width="1600" height="1200" alt="Desk photo with monitors, speakers, keyboard, mouse, and headphones" loading="eager" decoding="async"><button type="button" class="photo-expand" aria-label="Open full desk photo">↗ Full photo</button></div><div class="desk-inspector"><div class="desk-inspector-head"><span class="eyebrow">On the desk</span><span class="desk-inspector-hint">Click a pin</span></div><div class="inspector-content" aria-live="polite" aria-atomic="true"></div><div class="inspector-tabs" role="group" aria-label="Select gear category"></div></div></div>';
     mainHeader.after(explorer);
 
     const audioLists = [...sections[2].querySelectorAll('ul')];
@@ -76,7 +76,7 @@
     const filterInput = make('input', 'setup-filter-input');
     filterInput.type = 'search';
     filterInput.id = 'setup-filter-input';
-    filterInput.placeholder = 'Filter gear… (OLED, FIIO)';
+    filterInput.placeholder = 'Filter gear…';
     filterInput.autocomplete = 'off';
     filterInput.setAttribute('aria-label', 'Filter setup gear');
     const filterClear = make('button', 'setup-filter-clear', '×');

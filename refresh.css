@@ -56,28 +56,50 @@
     color: var(--text-muted);
 }
 
-.home-section { padding-block: 70px; border-top: 1px solid var(--border-subtle); }
-.home-section-tinted { background: #0f1115; }
-.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 34px; }
-.section-heading h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); letter-spacing: -.04em; line-height: 1.15; margin-top: 0; }
+.home-section { padding-block: 78px; border-top: 1px solid var(--border-subtle); }
+.home-section-tinted { background: #0e1014; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 36px; }
+.section-heading h2 { font-size: clamp(1.75rem, 3vw, 2.35rem); letter-spacing: -.04em; line-height: 1.15; margin-top: 0; }
 .section-heading p { color: var(--text-muted); font-size: .85rem; line-height: 1.7; }
 
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .work-card, .review-preview, .hub-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); }
 .work-image, .review-image { position: relative; overflow: hidden; }
-.work-image { height: 280px; }
+.work-image { height: 260px; }
 .work-image img, .review-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(0.16, 1, 0.3, 1); }
 
-.resource-overview { height: 280px; padding: 28px; background: #161920; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); }
-.resource-overview h3 { font-size: clamp(1.55rem, 2.4vw, 2.05rem); color: var(--text-heading); line-height: 1.2; letter-spacing: -.035em; }
-.resource-topics { display: flex; flex-wrap: wrap; gap: 7px; }
-.resource-topics span { padding: 5px 10px; border: 1px solid var(--border-subtle); border-radius: 6px; font-family: var(--font-mono); font-size: .68rem; color: var(--text-main); background: var(--bg-body); }
+.resource-overview, .setup-overview {
+    min-height: 228px;
+    padding: 26px 28px;
+    background: #0f1116;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+.resource-overview h3 { font-size: clamp(1.45rem, 2.2vw, 1.9rem); color: var(--text-heading); line-height: 1.22; letter-spacing: -.035em; }
+.resource-topics { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-mono); font-size: .68rem; color: var(--text-muted); }
+.resource-topics span + span::before { content: "·"; margin-right: 14px; color: var(--text-dark); }
 
-.work-content { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+.setup-mini-specs { display: grid; gap: 0; margin: 0; }
+.setup-mini-specs > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    padding: 9px 0;
+    border-top: 1px solid var(--border-subtle);
+}
+.setup-mini-specs > div:first-child { border-top: 0; padding-top: 0; }
+.setup-mini-specs dt { font-family: var(--font-mono); font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dark); flex-shrink: 0; }
+.setup-mini-specs dd { font-size: .82rem; font-weight: 500; color: var(--text-heading); text-align: right; }
+
+.work-content { padding: 26px 28px; display: flex; flex-direction: column; flex: 1; }
 .work-content .card-link { margin-top: auto; padding-top: 18px; }
-.card-title-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 10px; }
-.card-title-row h3 { font-size: 1.45rem; }
-.work-content p, .hub-card p { color: var(--text-muted); font-size: .85rem; line-height: 1.75; }
+.card-title-row { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; }
+.card-title-row h3 { font-size: 1.4rem; }
+.work-content p, .hub-card p { color: var(--text-muted); font-size: .85rem; line-height: 1.72; }
 .card-link, .text-link { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--accent-text); }
 .text-link:hover, .card-link:hover { opacity: .82; }
 
@@ -89,10 +111,19 @@
 .review-preview-content h3 { margin: 8px 0 10px; }
 .review-preview-content p { color: var(--text-muted); font-size: .84rem; line-height: 1.72; margin-bottom: 18px; }
 
-.hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.hub-card { padding: 24px; }
-.hub-card h3 { font-size: 1.15rem; line-height: 1.35; margin-bottom: 10px; }
-.hub-card .card-link { margin-top: auto; padding-top: 20px; }
+/* Architectural hairline 4-column directory strip */
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.hub-card { padding: 24px 26px; border: 0; border-radius: 0; background: var(--bg-surface); }
+.hub-card h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: 8px; }
+.hub-card .card-link { margin-top: auto; padding-top: 18px; }
 
 .contact-section { border-block: 1px solid var(--border-subtle); background: #0f1115; }
 .contact-callout { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
@@ -151,8 +182,9 @@ main h2[id] { scroll-margin-top: 100px; }
 [data-theme="light"] #navbar a[aria-label="Bepsi Home"] img { filter: brightness(0); }
 [data-theme="light"] .home-section-tinted,
 [data-theme="light"] .contact-section { background: #f1f5f9; }
-[data-theme="light"] .resource-overview { background: #f1f5f9; }
-[data-theme="light"] .resource-topics span { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+[data-theme="light"] .resource-overview,
+[data-theme="light"] .setup-overview { background: #f8fafc; }
+[data-theme="light"] .resource-topics { color: #475569; }
 [data-theme="light"] .home-intro h1 span { color: #475569; }
 [data-theme="light"] .save-resource { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent-navy) 45%, transparent); }
 

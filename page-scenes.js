@@ -24,8 +24,8 @@ function hasWebGL() {
 const webglSupported = mounts.length ? hasWebGL() : false;
 
 const palette = () => document.documentElement.dataset.theme === 'light'
-    ? { silver: 0x334155, blue: 0x475569, cyan: 0x9a4a0c, edge: 0x64748b, dim: 0x94a3b8, glow: 0xb45309 }
-    : { silver: 0xd8dce3, blue: 0x8c93a0, cyan: 0xd99b52, edge: 0x7a818f, dim: 0x404550, glow: 0xd99b52 };
+    ? { silver: 0x334155, blue: 0x475569, cyan: 0x2563eb, edge: 0x64748b, dim: 0x94a3b8, glow: 0x1d4ed8 }
+    : { silver: 0xd8dde6, blue: 0x7c8698, cyan: 0x4f86f7, edge: 0x6f798b, dim: 0x3b414d, glow: 0x4f86f7 };
 
 function ensureThree() {
     if (THREE) return Promise.resolve(THREE);
@@ -59,14 +59,14 @@ function createScene(host) {
     const sculpture = new THREE.Group();
     scene.add(sculpture);
 
-    scene.add(new THREE.AmbientLight(0xebe5dc, 1.75));
-    const keyLight = new THREE.DirectionalLight(0xfffaf2, 4.0);
+    scene.add(new THREE.AmbientLight(0xdce6f5, 1.75));
+    const keyLight = new THREE.DirectionalLight(0xf8fbff, 4.0);
     keyLight.position.set(-4.5, 7.5, 8.5);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xd99b52, 2.8);
+    const rimLight = new THREE.DirectionalLight(0x4f86f7, 2.9);
     rimLight.position.set(5.5, -1.5, -5.5);
     scene.add(rimLight);
-    const accentLight = new THREE.PointLight(0xe3ae6d, 1.8, 16);
+    const accentLight = new THREE.PointLight(0x74a5ff, 1.8, 16);
     accentLight.position.set(0, 1.5, 4);
     scene.add(accentLight);
 
@@ -237,9 +237,9 @@ function createScene(host) {
                 varying float vLane;
                 varying float vAmp;
                 void main() {
-                    vec3 darkCol = mix(vec3(0.38, 0.41, 0.47), vec3(0.85, 0.67, 0.44), vAmp);
-                    darkCol = mix(darkCol, vec3(0.92, 0.88, 0.82), pow(vLane, 1.8) * 0.5);
-                    vec3 lightCol = mix(vec3(0.34, 0.38, 0.45), vec3(0.58, 0.32, 0.10), vAmp);
+                    vec3 darkCol = mix(vec3(0.32, 0.37, 0.46), vec3(0.38, 0.60, 0.98), vAmp);
+                    darkCol = mix(darkCol, vec3(0.84, 0.90, 0.98), pow(vLane, 1.8) * 0.5);
+                    vec3 lightCol = mix(vec3(0.32, 0.37, 0.45), vec3(0.14, 0.36, 0.84), vAmp);
                     vec3 col = mix(darkCol, lightCol, uLight);
                     gl_FragColor = vec4(col, (0.24 + vLane * 0.25 + vAmp * 0.16) * vFade);
                 }
