@@ -58,6 +58,9 @@
             source.querySelectorAll('.server-card').forEach(card => {
                 pages.push([`${text(card.querySelector('h4'))} home server`, '/setup.html#home-lab', specs(card)]);
             });
+            source.querySelectorAll('.laptop-card').forEach(card => {
+                pages.push([text(card.querySelector('h3')), '/setup.html#ecosystem', specs(card)]);
+            });
         })().catch(() => {}).finally(() => { gearLoading = false; if (dialog.open) render(); });
         return gearRequest;
     };

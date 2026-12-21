@@ -3,53 +3,49 @@
    ========================================================================== */
 :root,
 [data-theme="dark"] {
-    --bg-body: #030303;
-    --bg-surface: #0a0a0c;
-    --bg-card: rgba(10, 10, 12, 0.65);
-    --bg-card-hover: rgba(18, 18, 24, 0.85);
-    --bg-input: rgba(255, 255, 255, 0.03);
-    --bg-input-focus: rgba(255, 255, 255, 0.06);
-    --bg-overlay: rgba(0, 0, 0, 0.75);
-    --bg-modal: rgba(10, 10, 14, 0.95);
-    --bg-badge: rgba(255, 255, 255, 0.05);
+    --bg-body: #0c0d10;
+    --bg-surface: #14161a;
+    --bg-card: #14161a;
+    --bg-card-hover: #191c22;
+    --bg-input: #101216;
+    --bg-input-focus: #14171c;
+    --bg-overlay: rgba(0, 0, 0, 0.72);
+    --bg-modal: #14161a;
+    --bg-badge: rgba(255, 255, 255, 0.045);
 
-    /* Accents */
-    --accent-navy: #3b82f6;       /* Blue 500 */
-    --accent-navy-dark: #1d4ed8;  /* Blue 700 */
-    --accent-cyan: #06b6d4;       /* Cyan 500 */
-    --accent-violet: #6366f1;     /* Indigo 500 */
-    --accent-text: #60a5fa;       /* Blue 400 */
-    --accent-glow: rgba(59, 130, 246, 0.25);
+    /* Accents — restrained steel-blue, zero neon glow */
+    --accent-navy: #6e9ef8;
+    --accent-navy-dark: #4f80e0;
+    --accent-cyan: #6e9ef8;
+    --accent-violet: #6e9ef8;
+    --accent-text: #8ab4f8;
+    --accent-glow: rgba(110, 158, 248, 0.14);
 
     /* Text */
-    --text-main: #f4f4f5;         /* Zinc 100 */
-    --text-heading: #ffffff;
-    --text-muted: #a1a1aa;        /* Zinc 400 */
-    --text-dark: #71717a;         /* Zinc 500 */
+    --text-main: #e6e8ec;
+    --text-heading: #f5f6f8;
+    --text-muted: #9399a3;
+    --text-dark: #6c727d;
 
     /* Borders */
-    --border-subtle: rgba(255, 255, 255, 0.07);
-    --border-hover: rgba(255, 255, 255, 0.18);
-    --border-focus: #3b82f6;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.17);
+    --border-focus: #8ab4f8;
 
     /* Semantic States */
     --color-success: #10b981;
-    --color-success-bg: rgba(16, 185, 129, 0.12);
+    --color-success-bg: rgba(16, 185, 129, 0.1);
     --color-danger: #ef4444;
-    --color-danger-bg: rgba(239, 68, 68, 0.12);
-    --color-warning: #f59e0b;
+    --color-danger-bg: rgba(239, 68, 68, 0.1);
+    --color-warning: #d97706;
 
     /* Skeletons */
     --skeleton-base: rgba(255, 255, 255, 0.05);
-    --skeleton-highlight: rgba(255, 255, 255, 0.12);
+    --skeleton-highlight: rgba(255, 255, 255, 0.1);
 
     /* Shadows */
-    --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
-    --shadow-dropdown: 0 20px 40px -15px rgba(0, 0, 0, 0.9);
-
-    /* Grid & Scanlines */
-    --grid-dot-color: rgba(255, 255, 255, 0.03);
-    --scanline-opacity: 0.25;
+    --shadow-card: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+    --shadow-dropdown: 0 18px 40px -12px rgba(0, 0, 0, 0.75);
 
     color-scheme: dark;
 }
@@ -121,7 +117,7 @@ html.theme-transitioning,
 html.theme-transitioning *,
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease, stroke 0.3s ease !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease !important;
 }
 
 /* ==========================================================================
@@ -147,7 +143,6 @@ body {
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    animation: fadeIn 0.8s ease-out forwards;
 }
 
 @keyframes fadeIn {
@@ -237,35 +232,31 @@ a {
     position: fixed;
     top: 0;
     left: 0;
-    height: 3px;
+    height: 2px;
     width: 0%;
-    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-navy), var(--accent-violet));
+    background: var(--accent-text);
     z-index: 9999;
-    transition: width 0.1s linear;
-    box-shadow: 0 0 10px var(--accent-glow);
+    transition: width 0.08s linear;
     pointer-events: none;
 }
 
 /* ==========================================================================
-   5. Feature 11: Sticky Smart Header & Navbar
+   5. Sticky Smart Header & Navbar
    ========================================================================== */
 #navbar {
     z-index: 9995;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                padding 0.3s ease,
-                opacity 0.3s ease;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
 }
 
 #navbar.header-hidden {
-    transform: translate(-50%, -130%) !important;
+    transform: translateY(-110%) !important;
 }
 
 #navbar.header-scrolled .navbar-glass {
-    background: var(--bg-card) !important;
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border-color: var(--border-hover) !important;
-    box-shadow: var(--shadow-dropdown) !important;
+    background: color-mix(in srgb, var(--bg-body) 92%, transparent) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--border-hover) !important;
 }
 
 /* ==========================================================================

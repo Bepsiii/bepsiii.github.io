@@ -2,25 +2,25 @@
 
 <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
-<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-7xl transition-all duration-500" id="navbar">
-    <div class="navbar-glass absolute inset-0 rounded-full shadow-2xl transition-all duration-300"></div>
+<header class="site-header fixed top-0 left-0 right-0 transition-all duration-300" id="navbar">
+    <div class="navbar-glass absolute inset-0 transition-all duration-300"></div>
 
-    <div class="container relative mx-auto px-6 py-2.5">
-        <div class="flex justify-between items-center">
+    <div class="container relative mx-auto px-6 py-3">
+        <div class="flex justify-between items-center gap-4">
             <a href="index.html" class="flex items-center gap-3 group relative z-10" aria-label="Bepsi Home">
-                <img src="images/optimized/website-logo-2x.png" alt="Bepsi" width="320" height="88" decoding="async" class="h-9 w-auto relative hover:scale-105 transition-transform duration-300">
+                <img src="images/optimized/website-logo-2x.png" alt="Bepsi" width="320" height="88" decoding="async" class="h-8 w-auto relative transition-opacity duration-200 hover:opacity-80">
             </a>
 
-            <nav class="hidden md:flex items-center gap-1 p-1 rounded-full backdrop-blur-md navbar-pill-nav" aria-label="Main Navigation">
-                <a href="resources.html" class="nav-link-item px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300">Resources</a>
-                <a href="setup.html" class="nav-link-item px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300">Setup</a>
-                <a href="reviews.html" class="nav-link-item px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300">Reviews</a>
-                <a href="about.html" class="nav-link-item px-4 py-1.5 text-xs font-semibold rounded-full transition-all duration-300">About</a>
+            <nav class="hidden md:flex items-center gap-1 navbar-pill-nav" aria-label="Main Navigation">
+                <a href="resources.html" class="nav-link-item px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors duration-200">Resources</a>
+                <a href="setup.html" class="nav-link-item px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors duration-200">Setup</a>
+                <a href="reviews.html" class="nav-link-item px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors duration-200">Reviews</a>
+                <a href="about.html" class="nav-link-item px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors duration-200">About</a>
             </nav>
 
             <div class="flex items-center gap-2 relative z-10">
-                <button type="button" data-site-search class="nav-search-trigger px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5" aria-label="Search site (Ctrl+K)">
-                    <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <button type="button" data-site-search class="nav-search-trigger px-3 py-1.5 rounded-md text-xs font-medium transition-colors flex items-center gap-1.5" aria-label="Search site (Ctrl+K)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     <span>Search</span>
                     <span class="search-shortcut-badge hidden sm:inline-block">Ctrl K</span>
                 </button>
@@ -35,7 +35,7 @@
                 </button>
 
                 <div class="hidden lg:block">
-                    <a href="contact.html" class="btn-navy text-[11px] py-2 px-4 shadow-lg shadow-blue-500/10 hover:shadow-blue-500/30">
+                    <a href="contact.html" class="nav-contact-link text-xs font-medium py-1.5 px-3.5 rounded-md transition-colors">
                         Contact
                     </a>
                 </div>
@@ -49,17 +49,17 @@
         </div>
     </div>
 
-    <div id="mobile-menu" class="hidden absolute top-[calc(100%+10px)] left-0 w-full backdrop-blur-2xl p-5 rounded-2xl shadow-2xl flex flex-col gap-2 mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
-        <button type="button" data-site-search class="mobile-search-btn flex items-center justify-center gap-2 p-3 rounded-xl text-xs font-semibold mb-1">
-            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <div id="mobile-menu" class="hidden absolute top-full left-4 right-4 mt-2 p-4 rounded-xl shadow-2xl flex flex-col gap-1.5 mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+        <button type="button" data-site-search class="mobile-search-btn flex items-center justify-center gap-2 p-2.5 rounded-lg text-xs font-medium mb-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             <span>Search site (Ctrl+K)</span>
         </button>
-        <a href="resources.html" class="mobile-nav-item text-sm font-semibold p-2.5 rounded-xl transition-all">Resources</a>
-        <a href="setup.html" class="mobile-nav-item text-sm font-semibold p-2.5 rounded-xl transition-all">Setup</a>
-        <a href="reviews.html" class="mobile-nav-item text-sm font-semibold p-2.5 rounded-xl transition-all">Reviews</a>
-        <a href="about.html" class="mobile-nav-item text-sm font-semibold p-2.5 rounded-xl transition-all">About</a>
-        <div class="h-px my-1.5 mobile-drawer-divider"></div>
-        <a href="contact.html" class="text-sm font-bold text-center text-blue-400 p-2.5 bg-blue-500/10 hover:bg-blue-500/20 rounded-xl transition-all">Contact</a>
+        <a href="resources.html" class="mobile-nav-item text-sm font-medium p-2.5 rounded-lg transition-colors">Resources</a>
+        <a href="setup.html" class="mobile-nav-item text-sm font-medium p-2.5 rounded-lg transition-colors">Setup</a>
+        <a href="reviews.html" class="mobile-nav-item text-sm font-medium p-2.5 rounded-lg transition-colors">Reviews</a>
+        <a href="about.html" class="mobile-nav-item text-sm font-medium p-2.5 rounded-lg transition-colors">About</a>
+        <div class="h-px my-1 mobile-drawer-divider"></div>
+        <a href="contact.html" class="mobile-contact-link text-sm font-semibold text-center p-2.5 rounded-lg transition-colors">Contact</a>
     </div>
 </header>
 

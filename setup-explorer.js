@@ -15,7 +15,7 @@
     // The photo is a map into the existing inventory, not a second set of gear data.
     const explorer = make('section', 'desk-explorer'); explorer.id = 'desk-explorer';
     explorer.setAttribute('aria-labelledby', 'desk-explorer-title');
-    explorer.innerHTML = '<div class="explorer-heading"><div><span class="eyebrow">Explore the setup</span><h2 id="desk-explorer-title">A closer look.</h2></div><p>Select a point to browse the current gear.</p></div><div class="explorer-grid"><div class="desk-map"><img class="desk-map-image" src="images/optimized/desk-full-1600.webp" width="1600" height="1200" alt="Desk photo with monitors, speakers, keyboard, mouse, and headphones" loading="eager" decoding="async"><div class="desk-map-grid" aria-hidden="true"></div><span class="map-corner map-corner-top" aria-hidden="true"></span><span class="map-corner map-corner-bottom" aria-hidden="true"></span><button type="button" class="photo-expand" aria-label="Open full desk photo">↗ Full photo</button></div><div class="desk-inspector"><span class="eyebrow">Current inventory</span><div class="inspector-content" aria-live="polite" aria-atomic="true"></div><div class="inspector-tabs" role="group" aria-label="Select gear category"></div></div></div>';
+    explorer.innerHTML = '<div class="explorer-heading"><div><h2 id="desk-explorer-title">Desk photo</h2></div><p>Click a pin to see what\'s on the desk.</p></div><div class="explorer-grid"><div class="desk-map"><img class="desk-map-image" src="images/optimized/desk-full-1600.webp" width="1600" height="1200" alt="Desk photo with monitors, speakers, keyboard, mouse, and headphones" loading="eager" decoding="async"><button type="button" class="photo-expand" aria-label="Open full desk photo">↗ Full photo</button></div><div class="desk-inspector"><span class="eyebrow">Selected gear</span><div class="inspector-content" aria-live="polite" aria-atomic="true"></div><div class="inspector-tabs" role="group" aria-label="Select gear category"></div></div></div>';
     mainHeader.after(explorer);
     const audioLists = [...sections[2].querySelectorAll('ul')];
     const inventory = list => list ? [...list.querySelectorAll('li')].map(item => ({ name: item.querySelector('[data-gear-name]')?.textContent.trim() || item.textContent.trim(), role: item.querySelector('[data-gear-role]')?.textContent.trim() || '' })) : [];
@@ -36,7 +36,7 @@
         const node = nodes[index];
         points.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
         tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-        panel.replaceChildren(make('span', 'inspector-number', `0${index + 1} / 04`), make('h3', '', node.title));
+        panel.replaceChildren(make('h3', '', node.title));
         const list = make('ul', 'inspector-list');
         node.items.forEach(item => { const li = make('li'); li.append(make('strong', '', item.name), make('span', '', item.role)); list.append(li); });
         panel.append(list);
@@ -67,13 +67,13 @@
 
     // Focus a section without losing any inventory; All restores the complete page.
     const browser = make('nav', 'setup-browser'); browser.setAttribute('aria-label', 'Browse setup sections');
-    const group = make('div', 'setup-browser-buttons'); const count = make('span', 'setup-browser-count', '04 sections');
+    const group = make('div', 'setup-browser-buttons'); const count = make('span', 'setup-browser-count', '4 sections');
     count.setAttribute('aria-live', 'polite');
     const filterButtons = [];
     const applyFilter = index => {
         filterButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
         sections.forEach((section, i) => { section.hidden = index !== 0 && i !== index - 1; });
-        count.textContent = index === 0 ? '04 sections' : `0${index} / 04`;
+        count.textContent = index === 0 ? '4 sections' : labels[index - 1];
     };
     const hashDestination = () => {
         const target = document.getElementById(location.hash.slice(1));
@@ -124,7 +124,7 @@
         const card = list.parentElement; const title = card.querySelector('[data-audio-title]')?.textContent.trim() || 'Audio';
         const button = make('button', 'audio-node'); button.type = 'button';
         const count = list.children.length;
-        button.append(make('span', 'audio-node-index', `0${index + 1}`), make('strong', '', title), make('span', 'audio-node-count', `${count} ${count === 1 ? 'item' : 'items'}`));
+        button.append(make('strong', '', title), make('span', 'audio-node-count', `${count} ${count === 1 ? 'item' : 'items'}`));
         button.addEventListener('click', () => {
             card.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
             card.classList.add('gear-highlight'); setTimeout(() => card.classList.remove('gear-highlight'), 1800);
@@ -132,10 +132,8 @@
         overview.append(button);
     });
     sections[2].querySelector('h2').after(overview);
-    sections.forEach((section, index) => {
+    sections.forEach(section => {
         section.classList.add('inventory-section');
-        const heading = section.querySelector('h2');
-        const number = make('span', 'inventory-number', `0${index + 1}`); number.setAttribute('aria-hidden', 'true'); heading.prepend(number);
     });
     restoreLocation();
 })();

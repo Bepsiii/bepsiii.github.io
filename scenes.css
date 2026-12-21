@@ -4,9 +4,9 @@
 .page-scene[data-scene-state="ready"] canvas, [data-scene][data-scene-state="ready"] canvas { opacity: 1; }
 .hero-scene canvas { opacity: 0; transition: opacity .85s cubic-bezier(0.16, 1, 0.3, 1); }
 .hero-scene[data-scene-state="ready"] canvas { opacity: 1; }
-.page-scene::before, [data-scene]::before { content: ""; position: absolute; inset: 14% 20%; border: 1px solid #a2b9d845; border-radius: 50%; transform: rotate(-30deg); background: radial-gradient(circle at 50% 50%, #60a5fa14, transparent 70%), repeating-linear-gradient(120deg, transparent, transparent 19px, #a2b9d80e 20px, transparent 21px); box-shadow: 0 0 0 22px #a2b9d80a, 0 0 0 45px #a2b9d805; opacity: .78; transition: opacity .8s; pointer-events: none; }
+.page-scene::before, [data-scene]::before { content: ""; position: absolute; inset: 14% 20%; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%; transform: rotate(-30deg); background: repeating-linear-gradient(120deg, transparent, transparent 19px, rgba(255, 255, 255, 0.03) 20px, transparent 21px); box-shadow: 0 0 0 22px rgba(255, 255, 255, 0.025); opacity: .7; transition: opacity .6s; pointer-events: none; }
 .page-scene[data-scene="lattice"]::before, [data-scene="lattice"]::before { border-radius: 16%; transform: rotate(30deg) scale(.74); }
-.page-scene[data-scene="waveform"]::before, [data-scene="waveform"]::before { border-radius: 50%; transform: rotate(-12deg) scaleY(.6); background: radial-gradient(circle, #38bdf818, transparent 70%), repeating-linear-gradient(90deg, transparent, transparent 10px, #a2b9d836 11px, transparent 12px); }
+.page-scene[data-scene="waveform"]::before, [data-scene="waveform"]::before { border-radius: 50%; transform: rotate(-12deg) scaleY(.6); background: repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255, 255, 255, 0.09) 11px, transparent 12px); }
 .page-scene[data-scene="rig"]::before, [data-scene="rig"]::before { inset: 22% 24%; border-radius: 8px; transform: skewY(15deg); background: repeating-linear-gradient(0deg, transparent, transparent 24px, #a2b9d814 25px, transparent 26px); }
 .page-scene[data-scene-state="ready"]::before, [data-scene][data-scene-state="ready"]::before { opacity: .08; }
 .page-scene[data-scene-state="fallback"] canvas, [data-scene][data-scene-state="fallback"] canvas { visibility: hidden; }

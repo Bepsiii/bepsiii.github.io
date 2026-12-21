@@ -190,8 +190,8 @@ $pageMeta = @{
         preload = ''
     }
     'setup.html' = @{
-        title   = 'My Setup & Battlestation — Bepsi'
-        desc    = 'Workstation specifications, custom keyboards, mice, audiophile headphones, Proxmox home lab, and desk hardware.'
+        title   = 'My Setup — Bepsi'
+        desc    = 'Desktop PC (i7-13700K, RX 9070, Galahad II Lite), custom keyboards, Pulsar & Ninjutso mice, HD 580, FIIO K15, Letshuoer S12 Ultra, Yoga Pro 7a (2026), and Proxmox home server.'
         type    = 'website'
         img     = $defaultOgImage
         url     = "$baseUrl/setup.html"
@@ -359,8 +359,9 @@ foreach ($name in $pagesToProcess) {
     $html = Read-Utf8 $filePath
     $is404 = ($name -eq '404.html')
 
-    # Domain, favicon & variable font updates
+    # Domain, theme-color, favicon & variable font updates
     $html = $html -replace 'https://bepsi\.dev', $baseUrl
+    $html = $html -replace 'content="#080d18"', 'content="#0c0d10"'
     $html = $html -replace '(/|)resources1\.html', '$1resources.html'
     $html = [regex]::Replace($html, 'https://fonts\.googleapis\.com/css2\?[^"]+', $varFontHref)
     $html = [regex]::Replace($html, '<link[^>]+rel="icon"[^>]*>', ('<link rel="icon" type="image/png" href="' + $(if ($is404) { '/images/optimized/favicon-64.png' } else { 'images/optimized/favicon-64.png' }) + '">'))
