@@ -350,7 +350,7 @@ function Get-PrerenderedPartials([string]$pageName) {
     return @{ header = $h; footer = $f }
 }
 
-$varFontHref = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;family=Space+Grotesk:wght@500..700&amp;display=swap'
+$varFontHref = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..600&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Space+Grotesk:wght@500..700&amp;display=swap'
 
 $pagesToProcess = @('404.html') + $pageMeta.Keys
 foreach ($name in $pagesToProcess) {
@@ -361,7 +361,8 @@ foreach ($name in $pagesToProcess) {
 
     # Domain, theme-color, favicon & variable font updates
     $html = $html -replace 'https://bepsi\.dev', $baseUrl
-    $html = $html -replace 'content="#080d18"', 'content="#0c0d10"'
+    $html = $html -replace 'content="#080d18"', 'content="#0b0c0e"'
+    $html = $html -replace 'content="#0c0d10"', 'content="#0b0c0e"'
     $html = $html -replace '(/|)resources1\.html', '$1resources.html'
     $html = [regex]::Replace($html, 'https://fonts\.googleapis\.com/css2\?[^"]+', $varFontHref)
     $html = [regex]::Replace($html, '<link[^>]+rel="icon"[^>]*>', ('<link rel="icon" type="image/png" href="' + $(if ($is404) { '/images/optimized/favicon-64.png' } else { 'images/optimized/favicon-64.png' }) + '">'))

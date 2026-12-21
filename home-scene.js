@@ -129,10 +129,10 @@ if (host && hero) {
                             varying float vFade;
                             varying float vCrest;
                             void main() {
-                                vec3 darkBase = mix(vec3(0.36, 0.39, 0.45), vec3(0.64, 0.68, 0.74), vCrest);
-                                vec3 darkEdge = mix(darkBase, vec3(0.88, 0.90, 0.93), pow(vLane, 2.0));
-                                vec3 lightBase = mix(vec3(0.30, 0.35, 0.42), vec3(0.18, 0.23, 0.30), vCrest);
-                                vec3 lightEdge = mix(lightBase, vec3(0.10, 0.14, 0.20), pow(vLane, 1.8));
+                                vec3 darkBase = mix(vec3(0.32, 0.34, 0.39), vec3(0.76, 0.63, 0.46), vCrest);
+                                vec3 darkEdge = mix(darkBase, vec3(0.92, 0.85, 0.74), pow(vLane, 2.0));
+                                vec3 lightBase = mix(vec3(0.34, 0.36, 0.42), vec3(0.55, 0.34, 0.14), vCrest);
+                                vec3 lightEdge = mix(lightBase, vec3(0.16, 0.19, 0.24), pow(vLane, 1.8));
 
                                 vec3 color = mix(darkEdge, lightEdge, uLight);
                                 float rim = pow(vLane, 2.6) * 0.24;
@@ -197,8 +197,8 @@ if (host && hero) {
                             float d = length(gl_PointCoord - vec2(0.5));
                             if (d > 0.5) discard;
                             float glow = smoothstep(0.5, 0.05, d);
-                            vec3 col = mix(vec3(0.76, 0.79, 0.84), vec3(0.25, 0.30, 0.38), uLight);
-                            gl_FragColor = vec4(col, glow * (0.10 + vTwinkle * 0.16) * mix(1.0, 0.55, uLight));
+                            vec3 col = mix(vec3(0.86, 0.72, 0.54), vec3(0.45, 0.32, 0.20), uLight);
+                            gl_FragColor = vec4(col, glow * (0.09 + vTwinkle * 0.14) * mix(1.0, 0.52, uLight));
                         }
                     `,
                 });
@@ -342,10 +342,14 @@ if (host && hero) {
                 if (!reduced.matches && !bootStarted) bootScene();
             });
         } else {
+            const scheduleBoot = () => {
+                if ('requestIdleCallback' in window) requestIdleCallback(() => bootScene(), { timeout: 180 });
+                else setTimeout(bootScene, 40);
+            };
             const bootObserver = new IntersectionObserver(entries => {
                 if (entries[0].isIntersecting) {
                     bootObserver.disconnect();
-                    bootScene();
+                    scheduleBoot();
                 }
             }, { rootMargin: '120px' });
             bootObserver.observe(hero);

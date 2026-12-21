@@ -45,7 +45,6 @@ async function initApp() {
     MobileNav.init();
     ClipboardManager.init();
     FormValidator.init();
-    CardEffects.init();
     initResourceFilter();
     initSetupScrollSpy();
 }
@@ -449,27 +448,6 @@ const FormValidator = {
     }
 };
 
-const CardEffects = {
-    init() {
-        const isTouch = matchMedia('(hover: none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.querySelectorAll('.glow-card, .soft-card').forEach(card => {
-            card.classList.add('glow-card');
-            if (!isTouch) card.classList.add('float-card');
-        });
-        if (isTouch) return;
-
-        document.addEventListener('mousemove', e => {
-            const card = e.target?.closest?.('.glow-card');
-            if (!card) return;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        }, { passive: true });
-    }
-};
-
 const ActiveNav = {
     init() {
         const rawPath = window.location.pathname.split('/').pop() || 'index.html';
@@ -502,7 +480,25 @@ const ActiveNav = {
 const LinkPrefetcher = {
     prefetchedUrls: new Set(),
     init() {
-        if (window.location.protocol === 'file:') return;
+        if (window.location.protocol === 'file:' || navigator.connection?.saveData) return;
+        if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports?.('speculationrules')) {
+            const rules = document.createElement('script');
+            rules.type = 'speculationrules';
+            rules.textContent = JSON.stringify({
+                prefetch: [{
+                    where: {
+                        and: [
+                            { href_matches: '/*' },
+                            { not: { href_matches: '/assets/*' } },
+                            { not: { selector_matches: '[target="_blank"], [download]' } }
+                        ]
+                    },
+                    eagerness: 'moderate'
+                }]
+            });
+            document.head.appendChild(rules);
+            return;
+        }
         const triggerPrefetch = e => {
             const link = e.target?.closest?.('a');
             if (!link) return;

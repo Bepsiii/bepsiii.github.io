@@ -8,6 +8,21 @@
   const contents = tools.querySelector('details');
   if (contents) contents.open = matchMedia('(min-width: 768px)').matches;
   const make = (tag, className, text) => { const el = document.createElement(tag); el.className = className; if (text) el.textContent = text; return el; };
+  if (navigator.clipboard?.writeText) {
+    const copyLink = make('button', 'reader-action-btn', 'Copy review link');
+    copyLink.type = 'button';
+    copyLink.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copyLink.textContent = 'Link copied';
+        window.Toast?.show('Review link copied to clipboard');
+        setTimeout(() => { copyLink.textContent = 'Copy review link'; }, 1800);
+      } catch {}
+    });
+    const focusBtn = tools.querySelector('.icon-button');
+    if (focusBtn) focusBtn.after(copyLink);
+    else tools.append(copyLink);
+  }
   const sizing = make('div', 'reader-sizing'); sizing.setAttribute('role', 'group'); sizing.setAttribute('aria-label', 'Reading text size');
   sizing.append(make('span', '', 'Text size'));
   let size = 17;

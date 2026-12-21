@@ -1,6 +1,4 @@
 /* Grounded navigation, footer, and shared chrome */
-body { text-rendering: optimizeLegibility; }
-
 #navbar.site-header {
     position: fixed;
     top: 0;
@@ -28,6 +26,7 @@ body { text-rendering: optimizeLegibility; }
     padding: 7px 14px;
     font-size: .8rem;
     color: var(--text-muted);
+    border: 1px solid transparent;
 }
 
 #navbar .nav-link-item:hover {
@@ -37,7 +36,8 @@ body { text-rendering: optimizeLegibility; }
 
 #navbar .nav-link-item[aria-current="page"] {
     color: var(--text-heading) !important;
-    background: var(--bg-badge);
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent-navy) 34%, transparent);
 }
 
 .nav-search-trigger {
@@ -134,13 +134,13 @@ body { text-rendering: optimizeLegibility; }
 
 .footer-tagline { color: var(--text-muted); }
 .footer-copyright, .footer-top-link { color: var(--text-dark); }
-.footer-top-link:hover { color: var(--text-heading); }
+.footer-top-link:hover { color: var(--accent-text); }
 .footer-kofi-link { color: var(--text-muted); }
-.footer-kofi-link:hover { color: var(--text-heading); }
+.footer-kofi-link:hover { color: var(--accent-text); }
 
 .footer-site-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
 .footer-site-nav a { font-size: .8rem; color: var(--text-muted); }
-.footer-site-nav a:hover { color: var(--text-heading); }
+.footer-site-nav a:hover { color: var(--accent-text); }
 
 .site-footer .footer-socials { display: flex; gap: 10px; }
 .site-footer .footer-socials .footer-social-btn {
@@ -154,19 +154,13 @@ body { text-rendering: optimizeLegibility; }
     color: var(--text-muted);
 }
 .site-footer .footer-socials .footer-social-btn:hover {
-    border-color: var(--border-hover);
-    color: var(--text-heading);
+    border-color: color-mix(in srgb, var(--accent-navy) 45%, transparent);
+    color: var(--accent-text);
 }
 
-.site-footer .footer-meta { gap: 16px; }
 .site-footer img { filter: saturate(0); }
-
 [data-theme="light"] .site-footer img { filter: brightness(0); }
 [data-theme="light"] .site-footer .footer-socials .footer-social-btn { color: #53647d; }
-[data-theme="light"] .resource-overview { background: #f1f5f9; }
-[data-theme="light"] .resource-topics span { background: #ffffff; color: #334155; border-color: #cbd5e1; }
-[data-theme="light"] .home-intro h1 span { color: #475569; -webkit-text-fill-color: #475569; }
-[data-theme="light"] .home-section-tinted, [data-theme="light"] .contact-section { background: #f1f5f9; }
 
 .home-page .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .home-page .review-preview { display: grid; grid-template-columns: 1fr 1fr; min-height: 256px; }
@@ -176,19 +170,19 @@ body { text-rendering: optimizeLegibility; }
 .home-page .review-preview p { line-height: 1.75; margin-bottom: 20px; }
 .home-page .review-preview-content .card-link { margin-top: 0; }
 .home-page .review-preview[href="geekoma5pro-review.html"] .review-image img,
-.home-page .review-preview[href="vzmoreax9max-review.html"] .review-image img { object-fit: contain; background: #090b10; }
+.home-page .review-preview[href="vzmoreax9max-review.html"] .review-image img { object-fit: contain; background: #090a0c; }
 
 @media (max-width: 1099px) {
-  .home-page .review-preview { grid-template-columns: 1fr; }
-  .home-page .review-image { height: 230px; min-height: 0; }
+    .home-page .review-preview { grid-template-columns: 1fr; }
+    .home-page .review-image { height: 230px; min-height: 0; }
 }
 @media (max-width: 767px) {
-  .home-page .review-grid { grid-template-columns: 1fr; }
-  .home-page .review-preview { grid-template-columns: 1fr; }
-  .site-footer .footer-main { align-items: start; text-align: left; gap: 28px; }
-  .site-footer .footer-main > div:first-child { text-align: left; }
-  .site-footer .footer-main > div:first-child > div { justify-content: start; }
-  .footer-site-nav { width: 100%; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .site-footer .footer-meta { align-items: start; }
+    .home-page .review-grid { grid-template-columns: 1fr; }
+    .home-page .review-preview { grid-template-columns: 1fr; }
+    .site-footer .footer-main { align-items: start; text-align: left; gap: 28px; }
+    .site-footer .footer-main > div:first-child { text-align: left; }
+    .site-footer .footer-main > div:first-child > div { justify-content: start; }
+    .footer-site-nav { width: 100%; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .site-footer .footer-meta { align-items: start; }
 }
 @media print { .footer-site-nav { display: none !important; } }

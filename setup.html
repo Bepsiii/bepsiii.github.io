@@ -6,9 +6,9 @@
     <title>My Setup - Bepsi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;family=Space+Grotesk:wght@500..700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..600&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Space+Grotesk:wght@500..700&amp;display=swap">
     <link rel="icon" type="image/png" href="images/optimized/favicon-64.png">
-    <meta name="theme-color" content="#0c0d10">
+    <meta name="theme-color" content="#0b0c0e">
     <meta name="description" content="Desktop PC (i7-13700K, RX 9070, Galahad II Lite), custom keyboards, Pulsar &amp; Ninjutso mice, HD 580, FIIO K15, Letshuoer S12 Ultra, Yoga Pro 7a (2026), and Proxmox home server.">
     <link rel="canonical" href="https://bepsiii.github.io/setup.html">
     <meta property="og:site_name" content="Bepsi">
@@ -27,7 +27,7 @@
     <script src="assets/app.min.js" defer></script>
     <script src="assets/setup-explorer.min.js" defer></script>
 </head>
-<body class="setup-page selection:bg-blue-500 selection:text-white bg-[#06080c] text-zinc-200 overflow-x-hidden">
+<body class="setup-page overflow-x-hidden">
     <noscript><nav class="noscript-links" aria-label="Main navigation"><a href="/">Home</a><a href="/reviews.html">Reviews</a><a href="/resources.html">Resources</a><a href="/contact.html">Contact</a></nav></noscript>
     <div id="header-placeholder" data-prerendered="true">
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -137,7 +137,7 @@
                                 </dl>
                             </article>
                             <article class="gear-panel tier-secondary">
-                                <div class="panel-heading"><h3>Platform &amp; Storage</h3><span class="panel-meta">Rest of build</span></div>
+                                <div class="panel-heading"><h3>Platform &amp; Storage</h3><span class="panel-meta">8TB total storage</span></div>
                                 <dl class="spec-rows component-manifest">
                                     <div><dt>Motherboard</dt><dd>ASRock B660M Pro RS</dd></div>
                                     <div><dt>Power Supply</dt><dd>Corsair RM750x</dd></div>
@@ -193,6 +193,34 @@
                 <section id="audio" class="inventory-section" aria-labelledby="audio-title">
                     <h2 id="audio-title">Audio</h2>
                     <div class="section-hierarchy-body">
+                        <div class="audio-signal-chain" aria-label="Audio signal routing">
+                            <div class="chain-row">
+                                <span class="chain-label">Desktop</span>
+                                <div class="chain-flow">
+                                    <span class="chain-node">PC (USB)</span>
+                                    <span class="chain-arrow" aria-hidden="true">→</span>
+                                    <a href="#audio-amplification" class="chain-node chain-node-hub">FIIO K15</a>
+                                    <span class="chain-arrow" aria-hidden="true">→</span>
+                                    <a href="#audio-monitoring" class="chain-node">HD 580</a>
+                                    <span class="chain-arrow" aria-hidden="true">/</span>
+                                    <a href="#audio-monitoring" class="chain-node">Kali LP-8 v2 + Tannoy TS2.10</a>
+                                </div>
+                            </div>
+                            <div class="chain-row">
+                                <span class="chain-label">Portable</span>
+                                <div class="chain-flow">
+                                    <a href="#audio-portable" class="chain-node">Find X9 Ultra</a>
+                                    <span class="chain-arrow" aria-hidden="true">→</span>
+                                    <a href="#audio-earphones" class="chain-node chain-node-hub">Letshuoer S12 Ultra</a>
+                                    <span class="chain-arrow" aria-hidden="true">·</span>
+                                    <a href="#audio-portable" class="chain-node">Technics EAH-AZ100</a>
+                                    <span class="chain-arrow" aria-hidden="true">·</span>
+                                    <a href="#audio-portable" class="chain-node">Ceramics Ultra</a>
+                                    <span class="chain-arrow" aria-hidden="true">·</span>
+                                    <a href="#audio-portable" class="chain-node">Earfun Clip 1</a>
+                                </div>
+                            </div>
+                        </div>
                         <div class="audio-directory">
                             <article class="gear-panel tier-primary audio-category" id="audio-monitoring">
                                 <div class="panel-heading"><h3 data-audio-title>Headphones &amp; Speakers</h3><span class="panel-meta">Desk</span></div>
