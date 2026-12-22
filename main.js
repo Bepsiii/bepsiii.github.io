@@ -200,13 +200,24 @@ const UnifiedScroll = {
 
         const navbar = document.getElementById('navbar');
         const mobileMenu = document.getElementById('mobile-menu');
+        let docHeight = 0;
+        const measureDoc = () => {
+            docHeight = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        };
+        measureDoc();
+        window.addEventListener('resize', measureDoc, { passive: true });
+        if ('ResizeObserver' in window) {
+            let roFrame = 0;
+            new ResizeObserver(() => {
+                if (!roFrame) roFrame = requestAnimationFrame(() => { roFrame = 0; measureDoc(); });
+            }).observe(document.documentElement);
+        }
 
         const onScroll = () => {
             if (this.ticking) return;
             this.ticking = true;
             requestAnimationFrame(() => {
                 const currentScrollY = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
                 const ratio = docHeight > 0 ? Math.min(1, Math.max(0, currentScrollY / docHeight)) : 0;
 
                 progressBar.style.width = `${(ratio * 100).toFixed(2)}%`;
@@ -627,24 +638,8 @@ function initResourceFilter() {
 }
 
 function initSetupScrollSpy() {
-    const jumpLinks = document.querySelectorAll('nav[aria-label="Setup Sections"] a');
     const sections = document.querySelectorAll('#workstation, #peripherals, #audio, #ecosystem');
-    if (!jumpLinks.length || !sections.length) return;
-
-    const onScroll = () => {
-        const scrollPos = window.scrollY + 220;
-        sections.forEach(section => {
-            if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
-                const id = section.getAttribute('id');
-                jumpLinks.forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-                });
-            }
-        });
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    if (!sections.length) return;
 
     document.getElementById('copy-specs-btn')?.addEventListener('click', () => {
         const specsSummary = "Bepsi's setup\n\n" + [...sections].map(s => s.dataset.originalSpecs || s.innerText.trim()).join('\n\n');

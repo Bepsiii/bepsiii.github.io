@@ -17,9 +17,16 @@
     border-radius: 0 !important;
 }
 
-.navbar-pill-nav {
-    background: transparent;
-    border: 0;
+#navbar > .container,
+.site-footer > .container {
+    width: min(var(--shell-max), calc(100% - 2 * var(--shell-gutter))) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+}
+
+#navbar > .container {
+    padding-block: 15px;
 }
 
 #navbar .nav-link-item {
@@ -122,25 +129,25 @@
 }
 
 .site-footer {
-    margin-top: 48px !important;
+    margin-top: 72px !important;
     background: var(--bg-body) !important;
     border-top: 1px solid var(--border-subtle);
 }
 
 .site-footer > .container {
-    padding-top: 48px;
-    padding-bottom: 44px;
+    padding-top: 56px;
+    padding-bottom: 52px;
 }
 
 .site-footer .footer-main {
     align-items: start;
-    padding-bottom: 32px;
+    padding-bottom: 36px;
     border-bottom: 1px solid var(--border-subtle);
 }
 
 .site-footer .footer-meta {
-    margin-top: 28px;
-    gap: 16px;
+    margin-top: 30px;
+    gap: 18px;
 }
 
 .footer-tagline { color: var(--text-muted); }
@@ -173,12 +180,13 @@
 [data-theme="light"] .site-footer img { filter: brightness(0); }
 [data-theme="light"] .site-footer .footer-socials .footer-social-btn { color: #53647d; }
 
-.home-page .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.home-page .review-preview { display: grid; grid-template-columns: 1fr 1fr; min-height: 256px; }
-.home-page .review-image { height: 100%; min-height: 256px; }
-.home-page .review-preview-content { padding: 26px; justify-content: center; }
-.home-page .review-preview h3 { font-size: clamp(1.2rem, 1.9vw, 1.55rem); line-height: 1.25; margin-block: 10px; }
-.home-page .review-preview p { line-height: 1.75; margin-bottom: 20px; }
+.home-page .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.home-page .review-preview { display: grid; grid-template-columns: 1fr 1fr; min-height: 268px; }
+.home-page .review-image { height: 100%; min-height: 268px; }
+.home-page .review-preview-content { padding: 28px 30px; justify-content: center; }
+.home-page .review-preview-featured .review-preview-content { padding: 36px 40px; }
+.home-page .review-preview h3 { font-size: clamp(1.22rem, 1.9vw, 1.55rem); line-height: 1.25; margin-block: 10px; }
+.home-page .review-preview p { line-height: 1.75; margin-bottom: 22px; }
 .home-page .review-preview-content .card-link { margin-top: 0; }
 .home-page .review-preview[href="geekoma5pro-review.html"] .review-image img,
 .home-page .review-preview[href="vzmoreax9max-review.html"] .review-image img { object-fit: contain; background: #090a0c; }
