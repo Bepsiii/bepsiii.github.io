@@ -41,6 +41,8 @@
     /* Shadows */
     --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.58);
     --shadow-dropdown: 0 20px 44px -12px rgba(0, 0, 0, 0.78);
+    --surface-specular: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    --ambient-top: radial-gradient(ellipse 80% 380px at 50% -110px, rgba(79, 134, 247, 0.065), transparent 72%);
 
     --grain-opacity: 0.022;
     color-scheme: dark;
@@ -85,6 +87,8 @@
     /* Shadows */
     --shadow-card: 0 10px 28px -12px rgba(15, 23, 42, 0.07);
     --shadow-dropdown: 0 20px 40px -15px rgba(15, 23, 42, 0.14);
+    --surface-specular: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --ambient-top: radial-gradient(ellipse 80% 340px at 50% -110px, rgba(37, 99, 235, 0.045), transparent 72%);
 
     --grain-opacity: 0.012;
     color-scheme: light;
@@ -100,6 +104,19 @@
     --font-headings: 'Space Grotesk', var(--font-main);
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+a, button, input, select, textarea, summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active:not(:disabled), .button:active {
+    transform: scale(0.985);
 }
 
 /* Theme Transition Safety */
@@ -655,6 +672,30 @@ textarea[aria-invalid="true"] {
 /* ==========================================================================
    11. Responsive & Print
    ========================================================================== */
+@media (max-width: 767px) {
+    input, textarea, select {
+        font-size: 16px !important;
+    }
+    .theme-toggle-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .hamburger-btn {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+    }
+    .back-to-top-btn {
+        bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+        right: 0.9rem;
+        width: 38px;
+        height: 38px;
+    }
+    .bepsi-toast-container {
+        bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
 @media (max-width: 768px) {
     body:not(.editorial-page):not(.setup-page):not(.home-page) h1 {
         font-size: 2.5rem !important;
@@ -663,10 +704,6 @@ textarea[aria-invalid="true"] {
     .btn-navy, .btn-outline {
         width: 100%;
         padding: 0.8rem 1.25rem;
-    }
-    .back-to-top-btn {
-        right: 1.25rem;
-        bottom: 1.25rem;
     }
 }
 

@@ -89,9 +89,12 @@
 .mobile-drawer-panel {
     position: absolute;
     top: 100%;
-    left: 16px;
-    right: 16px;
+    left: var(--shell-gutter);
+    right: var(--shell-gutter);
     margin-top: 8px;
+    padding: 14px;
+    overscroll-behavior: contain;
+    box-shadow: var(--shadow-dropdown);
     background: var(--bg-modal);
     border: 1px solid var(--border-hover);
     opacity: 0;
@@ -102,6 +105,19 @@
 .mobile-drawer-panel.is-open {
     opacity: 1;
     transform: translateY(0);
+}
+
+.mobile-nav-item,
+.mobile-search-btn,
+.mobile-contact-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+.mobile-search-btn,
+.mobile-contact-link {
+    justify-content: center;
 }
 
 .mobile-search-btn {
@@ -196,12 +212,22 @@
     .home-page .review-image { height: 230px; min-height: 0; }
 }
 @media (max-width: 767px) {
-    .home-page .review-grid { grid-template-columns: 1fr; }
+    #navbar > .container { padding-block: 12px; }
+    .nav-search-trigger { min-height: 40px; padding-inline: 12px; }
+    .home-page .review-grid { grid-template-columns: 1fr; gap: 18px; }
     .home-page .review-preview { grid-template-columns: 1fr; }
+    .home-page .review-preview-content,
+    .home-page .review-preview-featured .review-preview-content { padding: 22px 20px; }
+    .site-footer > .container { padding-top: 44px; padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)); }
     .site-footer .footer-main { align-items: start; text-align: left; gap: 28px; }
     .site-footer .footer-main > div:first-child { text-align: left; }
     .site-footer .footer-main > div:first-child > div { justify-content: start; }
-    .footer-site-nav { width: 100%; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .footer-site-nav { width: 100%; grid-template-columns: repeat(3, 1fr); gap: 6px 16px; }
+    .footer-site-nav a { min-height: 40px; display: inline-flex; align-items: center; }
+    .site-footer .footer-socials .footer-social-btn { min-width: 44px; min-height: 44px; }
     .site-footer .footer-meta { align-items: start; }
+}
+@media (max-width: 420px) {
+    .footer-site-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; }
 }
 @media print { .footer-site-nav { display: none !important; } }

@@ -1,6 +1,6 @@
 /* Lean layout & shared interactive components (Homepage, Search, Saved Resources, Reading Bar) */
 .site-container { width: min(var(--shell-max), calc(100% - 2 * var(--shell-gutter))); margin-inline: auto; }
-.home-hero { padding-top: 128px; padding-bottom: 48px; }
+.home-hero { padding-top: 128px; padding-bottom: 48px; background-image: var(--ambient-top); }
 .home-hero-grid { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: 56px; row-gap: 40px; }
 
 .eyebrow {
@@ -206,9 +206,18 @@ main h2[id] { scroll-margin-top: 100px; }
     #navbar [data-site-search] .search-shortcut-badge { display: none; }
     #navbar [data-site-search] { padding-inline: 10px; }
     #mobile-menu { max-height: 75dvh; overflow-y: auto; }
-    .command-dialog { padding: 18px; }
+    .command-dialog { margin: 12px auto auto; width: calc(100% - 24px); max-height: 82dvh; padding: 18px; overscroll-behavior: contain; }
+    .command-result { min-height: 52px; padding: 12px; }
     .command-bottom { font-size: .64rem; }
     .reading-tools { margin-inline: 20px; padding-inline: 0; }
+}
+@media (max-width: 480px) {
+    .setup-mini-specs > div { flex-direction: column; gap: 3px; }
+    .setup-mini-specs dd { text-align: left; }
+    .contact-callout .button { width: 100%; min-height: 48px; }
+}
+@media (hover: none) {
+    .command-bottom { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
